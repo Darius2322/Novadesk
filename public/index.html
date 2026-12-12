@@ -2239,14 +2239,6 @@ body.admin-open .acct-tabs{ pointer-events:none; }
             <span class="chip chip-gold" id="acct-role-chip"><i class="fas fa-star"></i> Member</span>
             <span class="chip" style="background:rgba(0,200,255,.1);color:var(--warm);border:1px solid rgba(0,200,255,.25)" id="acct-pts-chip"><i class="fas fa-star"></i> 0 pts</span>
           </div>
-          <!-- Admin Dashboard button — shown only to admins -->
-          <div id="acct-admin-btn-wrap" style="display:none;width:100%;padding:10px 16px 0">
-            <button onclick="openAdmin()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;background:linear-gradient(135deg,rgba(224,80,80,.15),rgba(224,80,80,.08));border:1px solid rgba(224,80,80,.4);border-radius:var(--rl);color:var(--red);font-size:.76rem;font-weight:700;cursor:pointer;letter-spacing:.04em;transition:all .2s">
-              <i class="fas fa-gauge-high"></i> Admin Dashboard
-              <span id="admin-btn-badge" style="display:none;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px">0</span>
-              <i class="fas fa-arrow-right" style="font-size:.6rem;margin-left:auto"></i>
-            </button>
-          </div>
         </div>
 
         <!-- Tab nav -->
@@ -2648,482 +2640,6 @@ body.admin-open .acct-tabs{ pointer-events:none; }
 <!-- ══════════════════════════════════════════════════════════════
      ADMIN PANEL — Full-screen slide-in dashboard
 ══════════════════════════════════════════════════════════════ -->
-<div id="admin-panel" role="dialog" aria-label="Admin Dashboard">
-  <!-- Top bar -->
-  <div style="position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:56px">
-    <div style="display:flex;align-items:center;gap:10px">
-      <button onclick="closeAdmin()" style="width:36px;height:36px;border-radius:10px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer"><i class="fas fa-arrow-left"></i></button>
-      <div>
-        <div style="font-family:var(--fd);font-size:.95rem;color:var(--gold)">Admin Dashboard</div>
-        <div id="admin-who" style="font-size:.55rem;color:var(--t4);letter-spacing:.06em">NovaDeskOnline</div>
-      </div>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <button onclick="adminLoadAll()" style="width:34px;height:34px;border-radius:9px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer" title="Refresh"><i class="fas fa-rotate-right"></i></button>
-      <button onclick="doSignOut()" style="width:34px;height:34px;border-radius:9px;background:rgba(224,80,80,.1);border:1px solid rgba(224,80,80,.3);color:var(--red);display:flex;align-items:center;justify-content:center;cursor:pointer" title="Sign Out"><i class="fas fa-arrow-right-from-bracket"></i></button>
-    </div>
-  </div>
-
-  <!-- Tab bar -->
-  <div class="admin-nav-tabs" style="display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--bd);background:var(--bg2);position:sticky;top:56px;z-index:9">
-    <button class="admin-nav-tab on" id="atab-overview"      onclick="adminTab('overview')"    ><i class="fas fa-gauge-high"></i> Overview</button>
-    <button class="admin-nav-tab"    id="atab-analytics"     onclick="adminTab('analytics')"   ><i class="fas fa-chart-bar"></i> Analytics</button>
-    <button class="admin-nav-tab"    id="atab-requests"      onclick="adminTab('requests')"    ><i class="fas fa-inbox"></i> Requests <span id="admin-pending-badge" class="admin-tab-badge" style="display:none"></span></button>
-    <button class="admin-nav-tab"    id="atab-users"         onclick="adminTab('users')"       ><i class="fas fa-users"></i> Users</button>
-    <button class="admin-nav-tab"    id="atab-agents"        onclick="adminTab('agents')"      ><i class="fas fa-user-tie"></i> Agents</button>
-    <button class="admin-nav-tab"    id="atab-institutions"  onclick="adminTab('institutions')"><i class="fas fa-building-columns"></i> Institutions</button>
-    <button class="admin-nav-tab"    id="atab-services"      onclick="adminTab('services')"    ><i class="fas fa-concierge-bell"></i> Services</button>
-    <button class="admin-nav-tab"    id="atab-institutions"  onclick="adminTab('institutions')" ><i class="fas fa-building-columns"></i> Institutions</button>
-    <button class="admin-nav-tab"    id="atab-reviews"       onclick="adminTab('reviews')"     ><i class="fas fa-star"></i> Reviews</button>
-    <button class="admin-nav-tab"    id="atab-ads"           onclick="adminTab('ads')"          ><i class="fas fa-rectangle-ad"></i> Ads</button>
-    <button class="admin-nav-tab"    id="atab-messages"      onclick="adminTab('messages')"    ><i class="fas fa-envelope"></i> Messages</button>
-    <button class="admin-nav-tab"    id="atab-legal"         onclick="adminTab('legal')"       ><i class="fas fa-file-contract"></i> Legal</button>
-    <button class="admin-nav-tab"    id="atab-security"      onclick="adminTab('security')"    ><i class="fas fa-shield-halved"></i> Security</button>
-    <button class="admin-nav-tab"    id="atab-adminloyalty"  onclick="adminTab('adminloyalty')" ><i class="fas fa-star"></i> Loyalty</button>
-    <button class="admin-nav-tab"    id="atab-logs"           onclick="adminTab('logs')"         ><i class="fas fa-clock-rotate-left"></i> Logs</button>
-    <button class="admin-nav-tab"    id="atab-settings"      onclick="adminTab('settings')"    ><i class="fas fa-gear"></i> Settings</button>
-  </div>
-
-  <!-- ── OVERVIEW ── -->
-  <div class="admin-section on" id="asec-overview">
-    <!-- Stat cards -->
-    <div class="admin-stat-row" style="margin-top:14px">
-      <div class="admin-stat-card" style="border-color:rgba(77,158,255,.4)">
-        <div class="admin-stat-icon" style="background:rgba(77,158,255,.1);color:#5aaeff"><i class="fas fa-users"></i></div>
-        <div class="admin-stat-val" id="as-users">—</div>
-        <div class="admin-stat-lbl">Total Users</div>
-      </div>
-      <div class="admin-stat-card" style="border-color:rgba(201,168,76,.4)">
-        <div class="admin-stat-icon" style="background:rgba(201,168,76,.1);color:var(--gold)"><i class="fas fa-inbox"></i></div>
-        <div class="admin-stat-val" id="as-reqs">—</div>
-        <div class="admin-stat-lbl">Total Requests</div>
-      </div>
-      <div class="admin-stat-card" style="border-color:rgba(255,165,0,.4)">
-        <div class="admin-stat-icon" style="background:rgba(255,165,0,.1);color:#ffa500"><i class="fas fa-clock"></i></div>
-        <div class="admin-stat-val" id="as-pending">—</div>
-        <div class="admin-stat-lbl">Pending</div>
-      </div>
-      <div class="admin-stat-card" style="border-color:rgba(50,180,100,.4)">
-        <div class="admin-stat-icon" style="background:rgba(50,180,100,.1);color:var(--green)"><i class="fas fa-check-circle"></i></div>
-        <div class="admin-stat-val" id="as-done">—</div>
-        <div class="admin-stat-lbl">Completed</div>
-      </div>
-    </div>
-    <!-- Revenue estimate -->
-    <div style="background:linear-gradient(135deg,var(--bg3),var(--bg4));border:1px solid var(--gold-a25);border-radius:var(--rl);padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px">
-      <div style="flex:1">
-        <div style="font-size:.6rem;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Est. Revenue (completed)</div>
-        <div style="font-family:var(--fd);font-size:1.6rem;color:var(--gold)" id="as-revenue">KES —</div>
-      </div>
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--gold-a8);border:1px solid var(--gold-a25);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem"><i class="fas fa-coins"></i></div>
-    </div>
-    <!-- Recent requests -->
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Recent Requests</div>
-      <button class="btn btn-ghost btn-xs" onclick="adminTab('requests')">View all <i class="fas fa-chevron-right" style="font-size:.5rem"></i></button>
-    </div>
-    <div id="admin-recent-reqs" style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-    <!-- Recent users -->
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">New Users</div>
-      <button class="btn btn-ghost btn-xs" onclick="adminTab('users')">View all <i class="fas fa-chevron-right" style="font-size:.5rem"></i></button>
-    </div>
-    <div id="admin-recent-users" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── ANALYTICS ── -->
-  <div class="admin-section" id="asec-analytics">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Analytics Dashboard</div>
-      <button class="btn btn-ghost btn-xs" onclick="adminLoadAnalytics()"><i class="fas fa-rotate-right"></i> Refresh</button>
-    </div>
-
-    <!-- KPI cards row -->
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px">
-      <div style="background:var(--bg3);border:1px solid rgba(77,158,255,.3);border-radius:var(--rl);padding:12px">
-        <div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Total Revenue</div>
-        <div id="an-revenue" style="font-family:var(--fd);font-size:1.5rem;color:#5aaeff">KES —</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid rgba(50,180,100,.3);border-radius:var(--rl);padding:12px">
-        <div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Avg Rating</div>
-        <div id="an-rating" style="font-family:var(--fd);font-size:1.5rem;color:var(--green)">—★</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid rgba(201,168,76,.3);border-radius:var(--rl);padding:12px">
-        <div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Completion Rate</div>
-        <div id="an-completion" style="font-family:var(--fd);font-size:1.5rem;color:var(--gold)">—%</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid rgba(255,165,0,.3);border-radius:var(--rl);padding:12px">
-        <div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Avg Response Time</div>
-        <div id="an-response" style="font-family:var(--fd);font-size:1.5rem;color:#ffa500">—h</div>
-      </div>
-    </div>
-
-    <!-- 30-day bar chart -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-chart-column" style="color:var(--gold)"></i> Requests — Last 30 Days</div>
-      <div id="analytics-timeline" style="display:flex;align-items:flex-end;gap:2px;height:90px;padding:0 2px">
-        <div style="text-align:center;padding:16px;width:100%"><span class="spin"></span></div>
-      </div>
-      <div id="analytics-timeline-labels" style="display:flex;gap:2px;margin-top:4px;padding:0 2px"></div>
-    </div>
-
-    <!-- Top services bar chart -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-fire" style="color:var(--gold)"></i> Top Requested Services</div>
-      <div id="analytics-top-svcs" style="display:flex;flex-direction:column;gap:8px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-
-    <!-- Status breakdown -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-chart-pie" style="color:var(--gold)"></i> Requests by Status</div>
-      <div id="analytics-status" style="display:flex;flex-direction:column;gap:8px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-
-    <!-- Revenue by service -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-coins" style="color:var(--gold)"></i> Revenue by Service (Est.)</div>
-      <div id="analytics-revenue-svcs" style="display:flex;flex-direction:column;gap:8px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-
-    <!-- Reviews summary -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-star" style="color:#ffc81e"></i> Customer Satisfaction</div>
-      <div id="analytics-reviews-summary" style="display:flex;flex-direction:column;gap:6px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-
-    <!-- User growth -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:12px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-users" style="color:var(--gold)"></i> User Growth</div>
-      <div id="analytics-users" style="display:flex;flex-direction:column;gap:6px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-
-    <!-- Agents summary -->
-    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:80px">
-      <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-user-tie" style="color:var(--gold)"></i> Agent Pipeline</div>
-      <div id="analytics-agents" style="display:flex;flex-direction:column;gap:6px">
-        <div style="text-align:center;padding:16px"><span class="spin"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── AGENTS ── -->
-  <div class="admin-section" id="asec-agents">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Agent Applications</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-gold btn-xs" onclick="openAddPersonModal('agent')"><i class="fas fa-plus"></i> Add Agent</button>
-        <button class="btn btn-ghost btn-xs" onclick="adminLoadAgents()"><i class="fas fa-rotate-right"></i></button>
-      </div>
-    </div>
-    <div id="admin-agents-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── INSTITUTIONS ── -->
-  <div class="admin-section" id="asec-institutions">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Institution Requests</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-gold btn-xs" onclick="openAddPersonModal('institution')"><i class="fas fa-plus"></i> Add Institution</button>
-        <button class="btn btn-ghost btn-xs" onclick="adminLoadInstitutions()"><i class="fas fa-rotate-right"></i></button>
-      </div>
-    </div>
-    <div id="admin-inst-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-  <div class="admin-section" id="asec-requests">
-    <div style="display:flex;gap:6px;padding:12px 0 8px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap">
-      <button class="btn btn-outline btn-xs on" id="areq-f-all"        onclick="adminFilterReqs('all',this)">All</button>
-      <button class="btn btn-ghost btn-xs"  id="areq-f-pending"     onclick="adminFilterReqs('pending',this)"><i class="fas fa-clock"></i> Pending</button>
-      <button class="btn btn-ghost btn-xs"  id="areq-f-in_progress" onclick="adminFilterReqs('in_progress',this)"><i class="fas fa-spinner"></i> In Progress</button>
-      <button class="btn btn-ghost btn-xs"  id="areq-f-completed"   onclick="adminFilterReqs('completed',this)"><i class="fas fa-check"></i> Completed</button>
-      <button class="btn btn-ghost btn-xs"  id="areq-f-cancelled"   onclick="adminFilterReqs('cancelled',this)"><i class="fas fa-ban"></i> Cancelled</button>
-    </div>
-    <div style="position:relative;margin-bottom:10px">
-      <i class="fas fa-search" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:.75rem"></i>
-      <input class="fi" id="admin-req-search" type="search" placeholder="Search requests…" style="padding-left:32px;font-size:.76rem" oninput="adminSearchReqs(this.value)">
-    </div>
-    <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 6px">
-      <span style="font-size:.58rem;color:var(--t4);padding:4px 2px;white-space:nowrap;align-self:center">Sort:</span>
-      <button class="btn btn-outline btn-xs on" id="asort-new"      onclick="adminSortReqs('newest')">Newest</button>
-      <button class="btn btn-ghost btn-xs"      id="asort-deadline" onclick="adminSortReqs('deadline')"><i class="fas fa-calendar-clock"></i> Deadline</button>
-      <button class="btn btn-ghost btn-xs"      id="asort-old"      onclick="adminSortReqs('oldest')">Oldest</button>
-    </div>
-    <div id="admin-reqs-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── USERS ── -->
-  <div class="admin-section" id="asec-users">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">All Users</div>
-      <button class="btn btn-gold btn-xs" onclick="openAddPersonModal('user')"><i class="fas fa-plus"></i> Add User</button>
-    </div>
-    <div style="position:relative;margin:0 0 10px">
-      <i class="fas fa-search" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:.75rem"></i>
-      <input class="fi" id="admin-user-search" type="search" placeholder="Search by name, ID, phone…" style="padding-left:32px;font-size:.76rem" oninput="adminSearchUsers(this.value)">
-    </div>
-    <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none">
-      <button class="btn btn-outline btn-xs on" id="ausr-f-all"    onclick="adminFilterUsers('all',this)">All</button>
-      <button class="btn btn-ghost btn-xs"  id="ausr-f-user"   onclick="adminFilterUsers('user',this)"><i class="fas fa-user"></i> Users</button>
-      <button class="btn btn-ghost btn-xs"  id="ausr-f-admin"  onclick="adminFilterUsers('admin',this)"><i class="fas fa-shield-halved"></i> Admins</button>
-      <button class="btn btn-ghost btn-xs"  id="ausr-f-banned" onclick="adminFilterUsers('banned',this)"><i class="fas fa-ban"></i> Banned</button>
-    </div>
-    <div id="admin-users-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── SERVICES ── -->
-  <!-- ── ADS ── -->
-  <div class="admin-section" id="asec-ads">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Advertisements</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-gold btn-xs" onclick="openAddAdModal()"><i class="fas fa-plus"></i> Add Ad</button>
-        <button class="btn btn-ghost btn-xs" onclick="adminLoadAds()"><i class="fas fa-rotate-right"></i></button>
-      </div>
-    </div>
-    <!-- Pending approval -->
-    <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ffa500;margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="fas fa-clock"></i> Pending Approval</div>
-    <div id="admin-ads-pending" style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
-      <div style="text-align:center;padding:14px"><span class="spin"></span></div>
-    </div>
-    <!-- Active ads -->
-    <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="fas fa-check-circle"></i> Active Ads</div>
-    <div id="admin-ads-active" style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
-      <div style="text-align:center;padding:14px"><span class="spin"></span></div>
-    </div>
-    <!-- Rejected / paused -->
-    <div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="fas fa-ban"></i> Rejected / Paused</div>
-    <div id="admin-ads-rejected" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:14px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <div class="admin-section" id="asec-services">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">All Services</div>
-      <button class="btn btn-gold btn-xs" onclick="adminOpenAddService()"><i class="fas fa-plus"></i> Add New</button>
-    </div>
-    <div id="admin-svcs-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── MESSAGES ── -->
-  <!-- ── REVIEWS ── -->
-  <div class="admin-section" id="asec-reviews">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Customer Reviews</div>
-      <button class="btn btn-ghost btn-xs" onclick="adminLoadReviews()"><i class="fas fa-rotate-right"></i></button>
-    </div>
-    <div id="admin-reviews-list" style="display:flex;flex-direction:column;gap:8px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <div class="admin-section" id="asec-messages">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)">Contact Messages</div>
-      <button class="btn btn-ghost btn-xs" onclick="adminLoadMessages()"><i class="fas fa-rotate-right"></i> Refresh</button>
-    </div>
-    <div id="admin-messages-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-      <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-    </div>
-  </div>
-
-  <!-- ── SETTINGS ── -->
-
-
-  <!-- ── LEGAL ── -->
-  <div class="admin-section" id="asec-legal">
-    <div style="margin-top:14px">
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:14px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:8px;display:flex;align-items:center;gap:6px"><i class="fas fa-file-contract" style="color:var(--gold)"></i> Terms &amp; Conditions</div>
-        <textarea class="fi" id="adm-terms-content" rows="10" placeholder="Enter your Terms & Conditions here…" style="font-size:.72rem;line-height:1.7;font-family:inherit"></textarea>
-        <div id="adm-terms-savemsg" style="display:none;margin-top:8px;font-size:.66rem;padding:8px 10px;border-radius:8px;background:rgba(50,180,100,.08);border:1px solid rgba(50,180,100,.25);color:var(--green)"></div>
-        <div id="adm-terms-lastedit" style="font-size:.6rem;color:var(--t4);margin-top:6px"></div>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn btn-ghost btn-sm" onclick="adminLoadLegal()"><i class="fas fa-rotate-right"></i> Reload</button>
-          <button class="btn btn-gold btn-full btn-sm" id="adm-terms-savebtn" onclick="adminSaveLegal('terms')"><i class="fas fa-save"></i> Save Terms</button>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn btn-outline btn-full btn-sm" onclick="adminPreviewLegal('terms')"><i class="fas fa-eye"></i> Preview</button>
-          <button class="btn btn-outline btn-full btn-sm" onclick="adminShowLegalHistory('terms_content','Terms & Conditions')"><i class="fas fa-clock-rotate-left"></i> History</button>
-        </div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:14px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:8px;display:flex;align-items:center;gap:6px"><i class="fas fa-shield-halved" style="color:var(--gold)"></i> Privacy Policy</div>
-        <textarea class="fi" id="adm-privacy-content" rows="10" placeholder="Enter your Privacy Policy here…" style="font-size:.72rem;line-height:1.7;font-family:inherit"></textarea>
-        <div id="adm-privacy-savemsg" style="display:none;margin-top:8px;font-size:.66rem;padding:8px 10px;border-radius:8px;background:rgba(50,180,100,.08);border:1px solid rgba(50,180,100,.25);color:var(--green)"></div>
-        <div id="adm-privacy-lastedit" style="font-size:.6rem;color:var(--t4);margin-top:6px"></div>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn btn-ghost btn-sm" onclick="adminLoadLegal()"><i class="fas fa-rotate-right"></i> Reload</button>
-          <button class="btn btn-gold btn-full btn-sm" id="adm-privacy-savebtn" onclick="adminSaveLegal('privacy')"><i class="fas fa-save"></i> Save Privacy</button>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn btn-outline btn-full btn-sm" onclick="adminPreviewLegal('privacy')"><i class="fas fa-eye"></i> Preview</button>
-          <button class="btn btn-outline btn-full btn-sm" onclick="adminShowLegalHistory('privacy_content','Privacy Policy')"><i class="fas fa-clock-rotate-left"></i> History</button>
-        </div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:80px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:8px;display:flex;align-items:center;gap:6px"><i class="fas fa-list-check" style="color:var(--gold)"></i> Acceptance Log</div>
-        <div id="adm-consent-log"><div style="text-align:center;padding:10px"><span class="spin"></span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── SECURITY ── -->
-  <div class="admin-section" id="asec-security">
-    <div style="padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:14px">Security & Account Management</div>
-
-      <!-- Reset user password -->
-      <div style="background:var(--bg3);border:1px solid rgba(224,80,80,.25);border-radius:var(--rl);padding:16px;margin-bottom:14px">
-        <div style="font-size:.74rem;font-weight:700;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="fas fa-key" style="color:#ffa500"></i> Reset User to Default Password</div>
-        <div style="font-size:.64rem;color:var(--t3);margin-bottom:12px">Search for a user by email or name and reset their password to the default. They will be notified via WhatsApp.</div>
-        <div class="fg"><label class="flbl">User Email or Name</label><input class="fi" id="sec-reset-user" type="text" placeholder="Enter email or name to search…"></div>
-        <div id="sec-reset-results" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:200px;overflow-y:auto"></div>
-        <div class="fg"><label class="flbl">Default Password</label>
-          <div style="display:flex;gap:8px">
-            <input class="fi" id="sec-default-pw" type="text" placeholder="e.g. NovaDeskOnline@2025" style="flex:1">
-            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sec-default-pw').value='NovaDeskOnline@'+new Date().getFullYear()">Auto</button>
-          </div>
-        </div>
-        <div style="font-size:.6rem;color:var(--t4);margin-bottom:10px"><i class="fas fa-info-circle" style="margin-right:4px"></i>The user will need to log in with this password and can change it from their account settings.</div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-ghost btn-sm" onclick="secSearchUsers()"><i class="fas fa-magnifying-glass"></i> Search</button>
-          <button class="btn btn-gold btn-sm" style="flex:1;background:rgba(255,100,100,.2);border:1px solid rgba(255,100,100,.4);color:var(--red)" onclick="secResetSelectedUser()"><i class="fas fa-rotate-left"></i> Reset Password</button>
-        </div>
-        <div id="sec-reset-msg" style="display:none;margin-top:10px;font-size:.7rem;padding:8px 12px;border-radius:8px"></div>
-      </div>
-
-      <!-- Bulk operations -->
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:14px">
-        <div style="font-size:.74rem;font-weight:700;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="fas fa-users-gear" style="color:var(--blue)"></i> Bulk Account Actions</div>
-        <div style="font-size:.64rem;color:var(--t3);margin-bottom:12px">Mass operations — use with caution.</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button class="btn btn-ghost btn-full btn-sm" onclick="secExportUsers()"><i class="fas fa-download"></i> Export All Users (CSV)</button>
-          <button class="btn btn-ghost btn-full btn-sm" onclick="secListSuspended()"><i class="fas fa-ban"></i> View Suspended Accounts</button>
-        </div>
-      </div>
-
-      <!-- Admin audit log -->
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:80px">
-        <div style="font-size:.74rem;font-weight:700;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="fas fa-list-check" style="color:var(--green)"></i> Admin Audit Log</div>
-        <div id="sec-audit-log" style="display:flex;flex-direction:column;gap:5px;max-height:300px;overflow-y:auto">
-          <div style="font-size:.7rem;color:var(--t4);text-align:center;padding:16px">Click Refresh to load log</div>
-        </div>
-        <button class="btn btn-ghost btn-full btn-sm" style="margin-top:10px" onclick="secLoadAuditLog()"><i class="fas fa-rotate-right"></i> Refresh Log</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-section" id="asec-adminloyalty">
-    <div style="padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:14px">Loyalty & Referral Program</div>
-      <div class="admin-stat-row" style="margin-bottom:14px">
-        <div class="admin-stat-card" style="border-color:var(--gold-a45)">
-          <div class="admin-stat-icon" style="background:var(--gold-a8);color:var(--gold)"><i class="fas fa-star"></i></div>
-          <div class="admin-stat-val" id="loy-total-pts">—</div>
-          <div class="admin-stat-lbl">Points Issued</div>
-        </div>
-        <div class="admin-stat-card" style="border-color:rgba(167,139,250,.4)">
-          <div class="admin-stat-icon" style="background:rgba(167,139,250,.1);color:#a78bfa"><i class="fas fa-user-group"></i></div>
-          <div class="admin-stat-val" id="loy-total-refs">—</div>
-          <div class="admin-stat-lbl">Total Referrals</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none">
-        <div class="req-filter-pill on" onclick="filterLoyalty('all',this)">All Members</div>
-        <div class="req-filter-pill" onclick="filterLoyalty('top',this)">🏆 Most Referrals</div>
-        <div class="req-filter-pill" onclick="filterLoyalty('active',this)">✅ Credited Only</div>
-      </div>
-      <div id="admin-loyalty-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-        <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-section" id="asec-logs">
-    <div style="padding:12px 0 8px">
-      <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:14px">Activity Logs</div>
-      <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none">
-        <div class="req-filter-pill on" onclick="filterLogs('all',this)">All Activity</div>
-        <div class="req-filter-pill" onclick="filterLogs('admin',this)">🛡️ Admin Actions</div>
-        <div class="req-filter-pill" onclick="filterLogs('account',this)">👤 Account Events</div>
-        <div class="req-filter-pill" onclick="filterLogs('order',this)">📋 Orders</div>
-      </div>
-      <div id="admin-logs-list" style="display:flex;flex-direction:column;gap:6px;padding-bottom:80px">
-        <div style="text-align:center;padding:20px"><span class="spin"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-section" id="asec-settings">
-    <div style="margin-top:14px">
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-bullhorn" style="color:var(--gold)"></i> Announcement Banner</div>
-        <div class="fg"><label class="flbl">Banner Text</label><textarea class="fi" id="adm-announcement" rows="2" placeholder="Fast · Reliable · Affordable…" maxlength="200"></textarea></div>
-        <div class="form-hint">Shown at top of app. Leave blank to hide.</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-clock" style="color:var(--gold)"></i> Business Hours</div>
-        <div class="fg"><label class="flbl">Hours Text</label><input class="fi" id="adm-biz-hrs" type="text" placeholder="Mon–Sat 7am–9pm · Sun 9am–6pm"></div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp Number</div>
-        <div class="fg"><label class="flbl">Number (with country code)</label><input class="fi" id="adm-wa-num" type="text" placeholder="254111923477"></div>
-        <div class="form-hint">Do not include + or spaces</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-shield-halved" style="color:var(--gold)"></i> Admin Access Code</div>
-        <div class="fg"><label class="flbl">New Secret Code</label><input class="fi" id="adm-secret-new" type="password" placeholder="Leave blank to keep current"></div>
-        <div class="form-hint">Used to unlock admin panel. Store securely.</div>
-      </div>
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-share-nodes" style="color:var(--gold)"></i> Social & Site Links</div>
-        <div class="fg"><label class="flbl"><i class="fab fa-facebook" style="color:#1877F2;width:16px"></i> Facebook URL</label><input class="fi" id="adm-link-fb" type="url" placeholder="https://facebook.com/NovaDeskOnline"></div>
-        <div class="fg"><label class="flbl"><i class="fab fa-instagram" style="color:#E1306C;width:16px"></i> Instagram URL</label><input class="fi" id="adm-link-ig" type="url" placeholder="https://instagram.com/NovaDeskOnline"></div>
-        <div class="fg"><label class="flbl"><i class="fab fa-tiktok" style="color:#fff;width:16px"></i> TikTok URL</label><input class="fi" id="adm-link-tt" type="url" placeholder="https://tiktok.com/@NovaDeskOnline"></div>
-        <div class="fg"><label class="flbl"><i class="fab fa-x-twitter" style="color:#fff;width:16px"></i> X / Twitter URL</label><input class="fi" id="adm-link-x" type="url" placeholder="https://x.com/NovaDeskOnline"></div>
-        <div class="fg"><label class="flbl"><i class="fas fa-envelope" style="color:#ffa500;width:16px"></i> Contact Email</label><input class="fi" id="adm-link-email" type="email" placeholder="Novadeskonline@gmail.com"></div>
-        <div class="fg"><label class="flbl"><i class="fas fa-location-dot" style="color:var(--green);width:16px"></i> Maps Link</label><input class="fi" id="adm-link-maps" type="url" placeholder="https://maps.google.com/?q=Kemera+Nyamira"></div>
-        <div class="fg"><label class="flbl"><i class="fas fa-globe" style="color:#00c8ff;width:16px"></i> SciFi Networks URL</label><input class="fi" id="adm-link-scifi" type="url" placeholder="https://sci-fi-networks-fyr8.vercel.app/"></div>
-        <div class="form-hint">These links power the Contact page buttons automatically.</div>
-      </div>
-      <div style="background:rgba(224,80,80,.05);border:1px solid rgba(224,80,80,.25);border-radius:var(--rl);padding:16px;margin-bottom:12px">
-        <div style="font-size:.7rem;font-weight:700;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-triangle-exclamation"></i> Maintenance Mode</div>
-        <div class="set-row">
-          <div class="set-row-icon" style="background:rgba(224,80,80,.1);border-color:rgba(224,80,80,.3);color:var(--red)"><i class="fas fa-power-off"></i></div>
-          <div class="set-row-body"><div class="set-row-ttl">Close the app to customers</div><div class="set-row-sub">Shows a maintenance screen to everyone except admins</div></div>
-          <div class="nd-switch" id="maint-mode-toggle" onclick="toggleMaintenanceMode()"></div>
-        </div>
-        <div class="fg" style="margin-top:12px"><label class="flbl">Message shown to visitors</label><textarea class="fi" id="adm-maint-msg" rows="2" placeholder="We're doing some quick maintenance — back shortly!"></textarea></div>
-        <div class="form-hint">Toggle takes effect immediately for everyone currently browsing.</div>
-      </div>
-      <button class="btn btn-gold btn-full" onclick="saveAdminSettings()" style="padding:13px;font-size:.78rem;margin-bottom:80px"><i class="fas fa-check"></i> Save All Settings</button>
-    </div>
-  </div>
-</div><!-- /admin-panel -->
 
 <!-- ══ AUTH MODAL ════════════════════════════════════════════════ -->
 <div id="auth-modal" class="auth-backdrop">
@@ -5775,359 +5291,41 @@ function subscribeRealtime(){
 /* ── ADMIN ─────────────────────────────────────────────────────── */
 let _allReqs = [], _allUsers = [], _adminReqFilter = 'all', _adminUserFilter = 'all';
 
-function maybeOpenAdmin(){
-  _adminClickCount = (_adminClickCount||0) + 1;
-  clearTimeout(_adminClickTimer);
-  _adminClickTimer = setTimeout(()=>{ _adminClickCount=0; }, 1500);
-  if (_adminClickCount >= 5) {
-    _adminClickCount=0;
-    if (!_user) {
-      toast('Sign in to continue…','nf');
-      window._pendingAdminOpen = true; // openAdmin() will auto-fire after a successful admin login
-      openAuth();
-      return;
-    }
-    if (_profile?.role!=='admin' && !_adminUnlocked) {
-      const code = prompt('Admin access code:');
-      if (code !== ADMIN_SECRET) { toast('Incorrect code.','er'); return; }
-      _adminUnlocked = true;
-    }
-    openAdmin();
-  }
-}
-async function openAdmin(){
-  // Double-check role server-side — never trust client _profile alone
-  if (!_user) { toast('Sign in required.','er'); return; }
-  try {
-    const { data: prof, error } = await sb.from('profiles').select('role').eq('id', _user.id).single();
-    if (error || prof?.role !== 'admin') {
-      toast('Access denied. Admin privileges required.','er');
-      log.warn('Unauthorized admin access attempt by', _user.id);
-      return;
-    }
-  } catch(e) {
-    toast('Could not verify permissions.','er'); return;
-  }
-  $('admin-panel').classList.add('on');
-  document.body.classList.add('admin-open');
-  document.body.style.overflow='hidden';
-  if(typeof ndPushState==='function') ndPushState();
-  const who = $('admin-who');
-  if (who && _profile) who.textContent = (_profile.full_name||'Admin') + ' · ' + (_profile.nd_user_id || '');
-  requestNotifPermission();
-  await adminLoadAll();
-}
-function closeAdmin(){
-  $('admin-panel').classList.remove('on');
-  document.body.classList.remove('admin-open');
-  document.body.style.overflow='';
-}
+function maybeOpenAdmin(){}
+async function openAdmin(){}
+function closeAdmin(){}
 window.closeAdmin = closeAdmin;
 
-function adminTab(name){
-  ['overview','analytics','requests','users','agents','institutions','reviews','ads','services','messages','legal','security','adminloyalty','logs','settings'].forEach(t=>{
-    $(`atab-${t}`)?.classList.toggle('on', t===name);
-    $(`asec-${t}`)?.classList.toggle('on', t===name);
-  });
-  if (name==='messages')     adminLoadMessages();
-  if (name==='services')     adminLoadServices();
-  if (name==='requests')     renderAdminReqs();
-  if (name==='users')        renderAdminUsers();
-  if (name==='analytics')    adminLoadAnalytics();
-  if (name==='agents')       adminLoadAgents();
-  if (name==='reviews')      adminLoadReviews();
-  if (name==='ads')          adminLoadAds();
-  if (name==='institutions') adminLoadInstitutions();
-  if (name==='legal')        adminLoadLegal();
-  if (name==='security')     secInit();
-  if (name==='adminloyalty') adminLoadLoyalty();
-  if (name==='logs')         adminLoadLogs();
-}
+function adminTab(name){}
 window.adminTab = adminTab;
 
-async function adminLoadAll(){
-  try {
-    const [usersRes, reqsRes] = await Promise.all([
-      sb.from('profiles').select('*').order('created_at',{ascending:false}),
-      sb.from('service_requests').select('*').order('created_at',{ascending:false})
-    ]);
-    _allUsers = usersRes.data||[];
-    _allReqs  = reqsRes.data||[];
-
-    // Stats
-    const pending   = _allReqs.filter(r=>r.status==='pending').length;
-    const completed = _allReqs.filter(r=>r.status==='completed').length;
-    $('as-users').textContent   = _allUsers.length;
-    $('as-reqs').textContent    = _allReqs.length;
-    $('as-pending').textContent = pending;
-    $('as-done').textContent    = completed;
-
-    // Revenue estimate from completed requests that have a price
-    const rev = _allReqs.filter(r=>r.status==='completed' && r.price).reduce((s,r)=>s+(r.price||0),0);
-    const revEl = $('as-revenue');
-    if (revEl) revEl.textContent = rev ? `KES ${rev.toLocaleString()}` : 'KES —';
-
-    // Pending badge on requests tab
-    const badge = $('admin-pending-badge');
-    if (badge) { badge.textContent = pending; badge.style.display = pending > 0 ? 'flex' : 'none'; }
-
-    // Overview — recent requests (8)
-    const rr = $('admin-recent-reqs');
-    if (rr) rr.innerHTML = _allReqs.slice(0,8).map(r=>adminReqRow(r)).join('') || '<div class="empty-state" style="padding:24px"><i class="fas fa-inbox"></i><p>No requests yet</p></div>';
-
-    // Overview — recent users (5)
-    const ru = $('admin-recent-users');
-    if (ru) ru.innerHTML = _allUsers.slice(0,5).map(u=>adminUserRow(u)).join('') || '<div class="empty-state" style="padding:24px"><i class="fas fa-users"></i><p>No users yet</p></div>';
-
-    // Requests tab
-    renderAdminReqs();
-
-    // Users tab
-    renderAdminUsers();
-
-    // Services tab
-    await adminLoadServices();
-
-    // Settings
-    const { data: stg } = await sb.from('app_settings').select('*');
-    if (stg) {
-      const m = {};
-      stg.forEach(r=>m[r.key]=r.value);
-      if ($('adm-announcement')) $('adm-announcement').value = m.announcement||'';
-      if ($('adm-biz-hrs'))      $('adm-biz-hrs').value      = m.business_hrs||'';
-      if ($('adm-wa-num'))       $('adm-wa-num').value        = m.wa_number||'';
-    }
-  } catch(e) { toast('Admin load failed: '+e.message,'er'); }
-}
+async function adminLoadAll(){}
 window.adminLoadAll = adminLoadAll;
 
 let _adminReqSort='newest';
-function adminSortReqs(sort){
-  _adminReqSort=sort;
-  ['new','deadline','old'].forEach(s=>$('asort-'+s)?.classList.remove('on'));
-  $({'newest':'asort-new','deadline':'asort-deadline','oldest':'asort-old'}[sort])?.classList.add('on');
-  // Also fix button styles
-  document.querySelectorAll('[id^="asort-"]').forEach(b=>{ b.className=b.classList.contains('on')?'btn btn-outline btn-xs on':'btn btn-ghost btn-xs'; });
-  renderAdminReqs();
-}
+function adminSortReqs(sort){}
 window.adminSortReqs=adminSortReqs;
 
-function renderAdminReqs(){
-  const rl = $('admin-reqs-list');
-  if (!rl) return;
-  const search = ($('admin-req-search')?.value||'').toLowerCase().trim();
-  let list = [..._allReqs];
-  if (_adminReqFilter !== 'all') list = list.filter(r=>r.status===_adminReqFilter);
-  if (search) list = list.filter(r=>(r.service_name+r.description+r.id+r.user_id).toLowerCase().includes(search));
-  // Sort
-  const sort=_adminReqSort||'newest';
-  if(sort==='newest') list.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  else if(sort==='oldest') list.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
-  else if(sort==='deadline') list.sort((a,b)=>{
-    if(!a.deadline&&!b.deadline) return 0; if(!a.deadline) return 1; if(!b.deadline) return -1;
-    return new Date(a.deadline)-new Date(b.deadline);
-  });
-  rl.innerHTML = list.length
-    ? list.map(r=>adminReqRow(r)).join('')
-    : `<div class="empty-state" style="padding:30px"><i class="fas fa-inbox"></i><p>No requests found</p></div>`;
-}
-function renderAdminUsers(){
-  const ul = $('admin-users-list');
-  if (!ul) return;
-  const search = ($('admin-user-search')?.value||'').toLowerCase().trim();
-  let list = _allUsers;
-  if (_adminUserFilter !== 'all') list = list.filter(u=>u.role===_adminUserFilter);
-  if (search) list = list.filter(u=>(u.full_name+u.id_number+u.whatsapp_number+u.email).toLowerCase().includes(search));
-  ul.innerHTML = list.length
-    ? list.map(u=>adminUserRow(u)).join('')
-    : `<div class="empty-state" style="padding:30px"><i class="fas fa-users"></i><p>No users found</p></div>`;
-}
+function renderAdminReqs(){}
+function renderAdminUsers(){}
 
-function adminReqRow(r){
-  const userInfo = _allUsers.find(u=>u.id===r.user_id);
-  const statusColors = {pending:'var(--gold)',in_progress:'var(--blue)',completed:'var(--green)',cancelled:'var(--red)'};
-  const col = statusColors[r.status]||'var(--t3)';
-  let deadlineBadge = '';
-  if (r.deadline && r.status!=='completed' && r.status!=='cancelled') {
-    const dl=new Date(r.deadline), now=new Date(); now.setHours(0,0,0,0);
-    const daysLeft=Math.ceil((dl-now)/86400000);
-    const overdue = daysLeft<0;
-    const urgent = daysLeft>=0 && daysLeft<=2;
-    const bcol = overdue?'var(--red)':urgent?'#ffa500':'var(--t4)';
-    const label = overdue?`${Math.abs(daysLeft)}d overdue`:daysLeft===0?'Due today':daysLeft===1?'Due tmrw':`${daysLeft}d left`;
-    deadlineBadge = `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:10px;background:${overdue||urgent?'rgba(255,80,80,.1)':'var(--bg4)'};color:${bcol};font-size:.56rem;font-weight:600;margin-left:6px"><i class="fas fa-calendar-clock"></i>${label}</span>`;
-  }
-  return `<div class="admin-req-row" onclick="showOrderDetail(_allReqs.find(x=>x.id==='${esc(r.id)}'),true)">
-    <div class="admin-req-top">
-      <span class="admin-req-name">${esc(r.service_name)}</span>
-      <span class="req-badge ${esc(r.status||'pending')}">${esc((r.status||'pending').replace('_',' '))}</span>
-    </div>
-    <div class="admin-req-bottom">
-      <i class="fas fa-clock" style="font-size:.52rem;color:${col}"></i>
-      <span>${fmtRel(r.created_at)}</span>
-      ${userInfo ? `<span style="color:var(--t4)">· ${esc(userInfo.full_name||'Unknown')}</span>` : ''}
-      ${r.description ? `<span style="color:var(--t4)">· ${esc(r.description.substring(0,40))}${r.description.length>40?'…':''}</span>` : ''}
-      ${deadlineBadge}
-    </div>
-  </div>`;
-}
-function adminUserRow(u){
-  const init = (u.full_name||'?').split(' ').map(w=>w[0]?.toUpperCase()||'').join('').substring(0,2)||'ND';
-  const ndId = u.nd_user_id || generateNdUserId(u.id||'');
-  const isBanned = u.role==='banned';
-  const isAdmin  = u.role==='admin';
-  const statusColor = isBanned ? 'rgba(224,80,80,.12)' : isAdmin ? 'rgba(201,168,76,.12)' : 'rgba(90,174,255,.08)';
-  const statusBorder= isBanned ? 'rgba(224,80,80,.3)' : isAdmin ? 'rgba(201,168,76,.3)' : 'rgba(90,174,255,.2)';
-  const statusTxt   = isBanned ? 'var(--red)' : isAdmin ? 'var(--gold)' : 'var(--blue)';
-  return `<div class="admin-user-row" style="${isBanned?'opacity:.7':''}">
-    <div class="admin-user-ava" style="${isBanned?'background:rgba(224,80,80,.1);border-color:rgba(224,80,80,.3)':''}">${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:init}</div>
-    <div class="admin-user-info">
-      <div class="admin-user-name" style="display:flex;align-items:center;gap:6px">
-        ${esc(u.full_name||'Unknown')}
-        ${isAdmin?'<i class="fas fa-shield-halved" style="color:var(--gold);font-size:.6rem" title="Admin"></i>':''}
-        ${isBanned?'<i class="fas fa-ban" style="color:var(--red);font-size:.6rem" title="Banned"></i>':''}
-      </div>
-      <div class="admin-user-sub" style="display:flex;flex-direction:column;gap:2px;margin-top:2px">
-        <span style="font-family:monospace;color:var(--gold);font-size:.58rem;font-weight:700">${esc(ndId)}</span>
-        <span style="color:var(--t4);font-size:.58rem"><i class="fas fa-phone" style="width:11px;color:var(--t4)"></i>${esc(u.whatsapp_number||'—')}</span>
-        <span style="color:var(--t4);font-size:.56rem"><i class="fas fa-calendar" style="width:11px;color:var(--t4)"></i>Joined ${fmt(u.created_at)}</span>
-        ${u.email?`<span style="color:var(--t4);font-size:.56rem"><i class="fas fa-envelope" style="width:11px;color:var(--t4)"></i>${esc(u.email)}</span>`:''}
-      </div>
-    </div>
-    <div class="admin-user-actions">
-      <span style="font-size:.52rem;padding:3px 8px;border-radius:20px;background:${statusColor};color:${statusTxt};border:1px solid ${statusBorder};white-space:nowrap">${esc(u.role||'user')}</span>
-      <button onclick="event.stopPropagation();adminViewUser('${esc(u.id)}')"
-        title="View details"
-        style="width:30px;height:30px;border-radius:8px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.3);color:#5aaeff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7rem;flex-shrink:0;margin-left:2px">
-        <i class="fas fa-eye"></i>
-      </button>
-      <button onclick="event.stopPropagation();adminUserActions('${esc(u.id)}','${esc(u.full_name||'User')}','${esc(u.role||'user')}')"
-        style="width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7rem;flex-shrink:0;margin-left:2px">
-        <i class="fas fa-ellipsis-v"></i>
-      </button>
-    </div>
-  </div>`;
-}
+function adminReqRow(r){}
+function adminUserRow(u){}
 
-function adminFilterReqs(status, el){
-  _adminReqFilter = status;
-  document.querySelectorAll('#asec-requests .btn').forEach(b=>b.className='btn btn-ghost btn-xs');
-  if(el) el.className='btn btn-outline btn-xs on';
-  renderAdminReqs();
-}
+function adminFilterReqs(status, el){}
 window.adminFilterReqs = adminFilterReqs;
 
-function adminFilterUsers(role, el){
-  _adminUserFilter = role;
-  document.querySelectorAll('#asec-users .btn').forEach(b=>b.className='btn btn-ghost btn-xs');
-  if(el) el.className='btn btn-outline btn-xs on';
-  renderAdminUsers();
-}
+function adminFilterUsers(role, el){}
 window.adminFilterUsers = adminFilterUsers;
 
-function adminSearchReqs(q){ renderAdminReqs(); }
+function adminSearchReqs(q){}
 window.adminSearchReqs = adminSearchReqs;
 
 let _userSearchDebounce = null;
-function adminSearchUsers(q){
-  clearTimeout(_userSearchDebounce);
-  _userSearchDebounce = setTimeout(()=>renderAdminUsers(), 180);
-}
+function adminSearchUsers(q){}
 window.adminSearchUsers = adminSearchUsers;
 
-async function adminViewUser(userId){
-  const u = _allUsers.find(x=>x.id===userId);
-  if (!u) { toast('User not found','er'); return; }
-  const init = (u.full_name||'?').split(' ').map(w=>w[0]?.toUpperCase()||'').join('').substring(0,2)||'ND';
-  const ndId = u.nd_user_id || (u.id||'').substring(0,6).toUpperCase();
-  const pRaw = (u.whatsapp_number||'').replace(/[^0-9]/g,'');
-  const pWa  = pRaw.startsWith('0')?'254'+pRaw.slice(1):pRaw.startsWith('254')?pRaw:'254'+pRaw;
-  const pTel = (u.whatsapp_number||'').replace(/[^0-9+]/g,'');
-
-  // Fetch user's orders
-  let userOrders = (_allReqs||[]).filter(r=>r.user_id===userId);
-  if(!userOrders.length){
-    try{
-      const{data}=await sb.from('service_requests').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(10);
-      userOrders = data||[];
-    }catch(e){}
-  }
-
-  const roleColor = {admin:'var(--red)',agent:'#a78bfa',suspended:'var(--t4)',user:'var(--gold)'}[u.role||'user']||'var(--gold)';
-  const statusCounts = {pending:0,in_progress:0,completed:0,cancelled:0};
-  userOrders.forEach(r=>{ if(statusCounts[r.status]!==undefined) statusCounts[r.status]++; });
-  const totalOrders = userOrders.length;
-  const referredUsers = (_allUsers||[]).filter(x=>u.referral_code && x.referred_by_code===u.referral_code);
-
-  const overlay = document.createElement('div');
-  overlay.style.cssText='position:fixed;inset:0;z-index:9900;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)';
-  overlay.className='nd-overlay';
-
-  // Build role change buttons
-  const otherRoles = ['user','agent','admin','suspended'].filter(r=>r!==(u.role||'user'));
-  const roleBtns = otherRoles.map(r=>`<button onclick="adminChangeUserRole('${u.id}','${r}',this)" style="flex:1;padding:8px 4px;background:var(--bg4);border:1px solid var(--bd);border-radius:8px;color:var(--t2);font-size:.62rem;font-weight:600;cursor:pointer;text-transform:capitalize">${r==='suspended'?'⛔ Suspend':'🔄 Make '+r}</button>`).join('');
-
-  // Build orders list
-  const ordersHtml = userOrders.length ? userOrders.slice(0,5).map(r=>{
-    const sCol={pending:'var(--gold)',in_progress:'var(--blue)',completed:'var(--green)',ready:'#a78bfa',cancelled:'var(--red)'}[r.status]||'var(--t3)';
-    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg4);border:1px solid var(--bd);border-radius:8px">'
-      +'<div><div style="font-size:.7rem;color:var(--t1);font-weight:500">'+esc(r.service_name)+'</div><div style="font-size:.56rem;color:var(--t4)">'+fmtRel(r.created_at)+(r.deadline?' · Due '+new Date(r.deadline).toLocaleDateString('en-KE'):'')+'</div></div>'
-      +'<span style="font-size:.54rem;padding:2px 7px;border-radius:20px;background:'+sCol+'22;color:'+sCol+';border:1px solid '+sCol+'44">'+esc((r.status||'').replace('_',' '))+'</span>'
-      +'</div>';
-  }).join('') : '<div style="font-size:.7rem;color:var(--t4);text-align:center;padding:10px">No orders yet</div>';
-
-  overlay.innerHTML =
-    '<div style="background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--bd);width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;padding:20px 16px 40px">'
-    +'<div style="width:36px;height:4px;background:var(--bd2);border-radius:4px;margin:0 auto 16px"></div>'
-    // Avatar + name
-    +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">'
-    +'<div style="width:60px;height:60px;border-radius:50%;background:var(--gold-a8);border:2px solid '+roleColor+';display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--gold);flex-shrink:0">'
-    +(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':init)
-    +'</div>'
-    +'<div><div style="font-family:var(--fd);font-size:1.1rem;color:var(--t1)">'+esc(u.full_name||'Unknown')+'</div>'
-    +'<div style="font-size:.6rem;color:var(--gold);font-family:monospace;margin-top:2px">'+esc(ndId)+'</div>'
-    +'<span style="font-size:.52rem;padding:2px 8px;border-radius:20px;background:'+roleColor+'22;color:'+roleColor+';border:1px solid '+roleColor+'44;text-transform:uppercase">'+esc(u.role||'user')+'</span>'
-    +'</div></div>'
-    // Info rows
-    +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">'
-    +(u.email?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-envelope" style="color:var(--gold);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t1);flex:1">'+esc(u.email)+'</span><button onclick="navigator.clipboard.writeText(\''+esc(u.email)+'\').then(()=>toast(\'Copied!\',\'ok\'))" style="background:none;border:none;color:var(--t4);cursor:pointer"><i class="fas fa-copy"></i></button></div>':'')
-    +(u.whatsapp_number?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-phone" style="color:#25D366;width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t1);flex:1">'+esc(u.whatsapp_number)+'</span><button onclick="navigator.clipboard.writeText(\''+esc(u.whatsapp_number)+'\').then(()=>toast(\'Copied!\',\'ok\'))" style="background:none;border:none;color:var(--t4);cursor:pointer"><i class="fas fa-copy"></i></button></div>':'')
-    +(u.id_number?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-id-card" style="color:var(--blue);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t1)">ID: '+esc(u.id_number)+'</span></div>':'')
-    +'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-calendar-plus" style="color:var(--t4);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t3)">Joined '+fmt(u.created_at)+'</span></div>'
-    +(u.last_visit?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-clock" style="color:var(--blue);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t2)">Last visit: '+fmtRel(u.last_visit)+'</span></div>':'')
-    +(u.password_changed_at?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-key" style="color:#a78bfa;width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t2)">Password changed: '+fmtRel(u.password_changed_at)+'</span></div>':'')
-    +'</div>'
-    // Stats
-    +'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px">'
-    +'<div style="background:var(--gold-a8);border:1px solid var(--gold-a25);border-radius:10px;padding:10px 4px;text-align:center"><div style="font-family:var(--fd);font-size:1.3rem;color:var(--gold)">'+totalOrders+'</div><div style="font-size:.5rem;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Total</div></div>'
-    +Object.entries(statusCounts).map(([st,n])=>{const c={pending:'var(--gold)',in_progress:'var(--blue)',completed:'var(--green)',cancelled:'var(--red)'}[st]||'var(--t3)';return '<div style="background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:10px 4px;text-align:center"><div style="font-family:var(--fd);font-size:1.3rem;color:'+c+'">'+n+'</div><div style="font-size:.5rem;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">'+st.replace('_',' ')+'</div></div>';}).join('')
-    +'</div>'
-    // Referred people
-    +'<div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin-bottom:8px"><i class="fas fa-user-group" style="margin-right:4px"></i>Referred People ('+referredUsers.length+')</div>'
-    +'<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:14px;max-height:140px;overflow-y:auto">'
-    +(referredUsers.length ? referredUsers.map(ru=>'<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg4);border:1px solid var(--bd);border-radius:8px"><span style="font-size:.7rem;color:var(--t1)">'+esc(ru.full_name||ru.email||'Unknown')+'</span><span style="font-size:.56rem;color:var(--t4)">'+fmtRel(ru.created_at)+'</span></div>').join('') : '<div style="font-size:.7rem;color:var(--t4);text-align:center;padding:10px">No referrals yet</div>')
-    +'</div>'
-    // Recent orders
-    +'<div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin-bottom:8px"><i class="fas fa-concierge-bell" style="margin-right:4px"></i>Recent Orders</div>'
-    +'<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:14px">'+ordersHtml+'</div>'
-    // Quick actions
-    +'<div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin-bottom:8px"><i class="fas fa-bolt" style="margin-right:4px"></i>Quick Actions</div>'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
-    +'<button onclick="adminQuickResetPw(\''+esc(u.id)+'\',\''+esc((u.full_name||u.email||'User').replace(/'/g,"\\'"))+'\')" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:rgba(255,165,0,.1);border:1px solid rgba(255,165,0,.3);border-radius:12px;color:#ffa500;font-size:.72rem;font-weight:600;cursor:pointer"><i class="fas fa-key"></i> Reset Password</button>'
-    +(u.role!=='suspended'?'<button onclick="adminChangeUserRole(\''+esc(u.id)+'\',\'suspended\',this)" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:rgba(224,80,80,.1);border:1px solid rgba(224,80,80,.3);border-radius:12px;color:var(--red);font-size:.72rem;font-weight:600;cursor:pointer"><i class="fas fa-ban"></i> Suspend</button>':'<button onclick="adminChangeUserRole(\''+esc(u.id)+'\',\'user\',this)" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:rgba(50,180,100,.1);border:1px solid rgba(50,180,100,.3);border-radius:12px;color:var(--green);font-size:.72rem;font-weight:600;cursor:pointer"><i class="fas fa-rotate-left"></i> Reinstate</button>')
-    +'</div>'
-    // Contact buttons
-    +(u.whatsapp_number?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><a href="tel:'+pTel+'" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.3);border-radius:12px;color:#5aaeff;text-decoration:none;font-size:.76rem;font-weight:600"><i class="fas fa-phone"></i> Call</a><a href="https://wa.me/'+pWa+'" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:12px;color:#25D366;text-decoration:none;font-size:.76rem;font-weight:600"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>':'')
-    // Role change buttons
-    +'<div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin-bottom:8px"><i class="fas fa-user-gear" style="margin-right:4px"></i>Change Role</div>'
-    +'<div style="display:flex;gap:6px;margin-bottom:10px">'+roleBtns+'</div>'
-    // Close
-    +'<button onclick="this.closest(\'.nd-overlay\').remove()" style="width:100%;padding:12px;background:var(--bg4);border:1px solid var(--bd);border-radius:12px;color:var(--t2);font-size:.78rem;cursor:pointer">Close</button>'
-    +'</div>';
-
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-}
+async function adminViewUser(userId){}
 window.adminViewUser = adminViewUser;
 
 /* ── ADMIN: ADD USER / AGENT / INSTITUTION ──────────────────────── */
@@ -6374,287 +5572,52 @@ async function submitAddPerson(role){
 }
 window.submitAddPerson = submitAddPerson;
 
-function adminQuickResetPw(userId, name){
-  document.querySelectorAll('.nd-overlay').forEach(o=>o.remove());
-  adminTab('security');
-  setTimeout(()=>{
-    secSelectUser(userId, name);
-    const searchEl = $('sec-reset-user'); if (searchEl) searchEl.value = name;
-    $('sec-default-pw')?.scrollIntoView({behavior:'smooth', block:'center'});
-  }, 120);
-}
+function adminQuickResetPw(userId, name){}
 window.adminQuickResetPw = adminQuickResetPw;
 
-async function adminChangeUserRole(userId, newRole, btn){
-  const u = _allUsers.find(x=>x.id===userId);
-  const name = u?.full_name||'User';
-  popup('Change Role','Set '+name+' as "'+newRole+'"?','nf',[
-    {label:'Cancel',fn:null,style:'btn-ghost'},
-    {label:'Confirm',style:'btn-gold',fn:async()=>{
-      try{
-        await sb.from('profiles').update({role:newRole,updated_at:new Date().toISOString()}).eq('id',userId);
-        if(u) u.role=newRole;
-        await sb.from('admin_audit_log').insert({admin_id:_user?.id,action:'change_role',target_table:'profiles',target_id:userId,details:{new_role:newRole,user_name:name}}).catch(()=>{});
-        toast(name+' is now '+newRole+' ✅','ok');
-        renderAdminUsers();
-      }catch(e){toast(e.message,'er');}
-    }}
-  ]);
-}
+async function adminChangeUserRole(userId, newRole, btn){}
 window.adminChangeUserRole = adminChangeUserRole;
 
-function adminOpenReq(reqId){
-  const r = _allReqs.find(x=>x.id===reqId);
-  if (!r) return;
-  const user = _allUsers.find(u=>u.id===r.user_id);
-  const statusList = ['pending','in_progress','completed','cancelled'];
-  const statusButtons = statusList.map(s=>
-    `<button class="btn btn-xs ${r.status===s?'btn-gold':'btn-ghost'}" onclick="adminSetStatus('${esc(r.id)}','${s}')" style="flex:1">${s.replace('_',' ')}</button>`
-  ).join('');
-  popup(
-    r.service_name,
-    `Status: ${r.status}  |  ${fmt(r.created_at)}${user?'  |  '+user.full_name:''}${r.description?'\n\n'+r.description:''}`,
-    'nf',
-    [
-      {label:'Close', fn:null, style:'btn-ghost'},
-      {label:`→ ${statusList[(statusList.indexOf(r.status)+1)%statusList.length].replace('_',' ')}`,
-       fn: ()=>adminSetStatus(r.id, statusList[(statusList.indexOf(r.status)+1)%statusList.length]),
-       style:'btn-gold'}
-    ]
-  );
-}
+function adminOpenReq(reqId){}
 window.adminOpenReq = adminOpenReq;
 
 /* ── ADMIN GUARD — called before every mutation ─────────────────── */
-async function _requireAdmin(){
-  if (!_user) throw new Error('Not authenticated');
-  if (_profile?.role !== 'admin') throw new Error('Admin privileges required');
-  return true;
-}
+async function _requireAdmin(){}
 
-async function adminSetStatus(reqId, newStatus){
-  try { await _requireAdmin(); } catch(e){ toast(e.message,'er'); return; }
-  try {
-    const { error } = await sb.from('service_requests')
-      .update({ status: newStatus, updated_at: new Date().toISOString() })
-      .eq('id', reqId);
-    if (error) throw error;
-    _allReqs = _allReqs.map(r=>r.id===reqId ? {...r, status:newStatus} : r);
-    const req = _allReqs.find(r=>r.id===reqId);
-    if (req?.user_id) await sendStatusNotification(req, newStatus);
-    logAdminAction(`set_status:${newStatus}`, `req:${reqId}`);
-    toast(`Marked as "${newStatus.replace('_',' ')}" ✅`, 'ok');
-    renderAdminReqs();
-    $('as-pending').textContent = _allReqs.filter(r=>r.status==='pending').length;
-    $('as-done').textContent    = _allReqs.filter(r=>r.status==='completed').length;
-    const pending = _allReqs.filter(r=>r.status==='pending').length;
-    const badge = $('admin-pending-badge');
-    if (badge){ badge.textContent=pending; badge.style.display=pending>0?'flex':'none'; }
-    const rr = $('admin-recent-reqs');
-    if (rr) rr.innerHTML = _allReqs.slice(0,8).map(r=>adminReqRow(r)).join('');
-  } catch(e){ toast(e.message||'Update failed.','er'); }
-}
+async function adminSetStatus(reqId, newStatus){}
 window.adminSetStatus = adminSetStatus;
 // Legacy alias
-async function adminChangeStatus(reqId, current){
-  const statuses=['pending','in_progress','completed','cancelled'];
-  const next=statuses[(statuses.indexOf(current)+1)%statuses.length];
-  await adminSetStatus(reqId, next);
-}
+async function adminChangeStatus(reqId, current){}
 window.adminChangeStatus = adminChangeStatus;
 
-function adminUserActions(userId, userName, currentRole){
-  const isAdmin  = currentRole==='admin';
-  const isBanned = currentRole==='banned';
-  popup(
-    userName,
-    `Role: ${currentRole}`,
-    'nf',
-    [
-      {label:'Close',    fn:null, style:'btn-ghost'},
-      {label: isBanned ? 'Unban User' : 'Ban User',
-       fn: ()=>adminSetUserRole(userId, isBanned?'user':'banned'),
-       style: isBanned ? 'btn-ghost' : 'btn-outline'},
-      {label: isAdmin ? 'Remove Admin' : 'Make Admin',
-       fn: ()=>adminSetUserRole(userId, isAdmin?'user':'admin'),
-       style:'btn-gold'}
-    ]
-  );
-}
+function adminUserActions(userId, userName, currentRole){}
 window.adminUserActions = adminUserActions;
 
-async function adminSetUserRole(userId, role){
-  try { await _requireAdmin(); } catch(e){ toast(e.message,'er'); return; }
-  if (userId === _user?.id && role !== 'admin') { toast('You cannot demote your own admin role.','er'); return; }
-  try {
-    const { error } = await sb.from('profiles').update({ role, updated_at:new Date().toISOString() }).eq('id', userId);
-    if (error) throw error;
-    _allUsers = _allUsers.map(u=>u.id===userId ? {...u, role} : u);
-    renderAdminUsers();
-    $('as-users').textContent = _allUsers.length;
-    logAdminAction(`set_role:${role}`, `user:${userId}`);
-    toast(`User role updated to "${role}" ✅`, 'ok');
-  } catch(e){ toast(e.message||'Update failed.','er'); }
-}
+async function adminSetUserRole(userId, role){}
 window.adminSetUserRole = adminSetUserRole;
 
-async function adminToggleService(svcId, active){
-  try {
-    await sb.from('services').update({is_active:active}).eq('id',svcId);
-    toast(`Service ${active?'enabled':'disabled'}.`,'nf');
-    await loadServices();
-  } catch(e){ toast(e.message||'Failed.','er'); }
-}
+async function adminToggleService(svcId, active){}
 window.adminToggleService = adminToggleService;
 
 /* ── SERVICE CRUD ─────────────────────────────────────────────── */
 let _editingSvcId = null;
 
-async function adminLoadServices(){
-  const sl = $('admin-svcs-list');
-  if (!sl) return;
-  sl.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  try {
-    const { data: svcs, error } = await sb.from('services').select('*').order('sort_order');
-    if (error) throw error;
-    if (!svcs?.length) {
-      sl.innerHTML = '<div class="empty-state" style="padding:30px"><i class="fas fa-concierge-bell"></i><p>No services yet. Add one above.</p></div>';
-      return;
-    }
-    sl.innerHTML = svcs.map(s=>{
-      const activeCls = s.is_active
-        ? 'background:rgba(50,180,100,.12);color:var(--green);border:1px solid rgba(50,180,100,.3)'
-        : 'background:rgba(224,80,80,.1);color:var(--red);border:1px solid rgba(224,80,80,.25)';
-      const borderCol = s.is_active ? 'var(--bd)' : 'rgba(224,80,80,.2)';
-      const iconBg    = s.is_active ? 'var(--gold-a8)' : 'var(--bg4)';
-      const iconCol   = s.is_active ? 'var(--gold)' : 'var(--t4)';
-      const nameCol   = s.is_active ? 'var(--t1)' : 'var(--t3)';
-      const safeId    = esc(s.id||'');
-      return '<div style="background:var(--bg3);border:1px solid '+borderCol+';border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;gap:10px;transition:border-color .2s">'
-        +'<div style="width:36px;height:36px;border-radius:10px;background:'+iconBg+';display:flex;align-items:center;justify-content:center;color:'+iconCol+';flex-shrink:0;font-size:.85rem">'
-        +'<i class="fas '+esc(s.icon||'fa-star')+'"></i>'
-        +'</div>'
-        +'<div style="flex:1;min-width:0">'
-        +'<div style="font-size:.76rem;font-weight:600;color:'+nameCol+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(s.name)+'</div>'
-        +'<div style="font-size:.58rem;color:var(--t4);margin-top:1px">'+esc(s.category||'general')+' · '+esc(s.price_label||'—')+'</div>'
-        +'</div>'
-        +'<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'
-        +'<span style="font-size:.54rem;padding:2px 7px;border-radius:20px;'+activeCls+'">'+( s.is_active?'Active':'Off')+'</span>'
-        +'<button data-svcid="'+safeId+'" onclick="adminViewServiceDetail(this.dataset.svcid)" style="width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7rem"><i class="fas fa-circle-info"></i></button>'
-        +'<button data-svcid="'+safeId+'" onclick="adminOpenEditService(this.dataset.svcid)" style="width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.7rem"><i class="fas fa-pen"></i></button>'
-        +'</div>'
-        +'</div>';
-    }).join('');
-  } catch(e) {
-    sl.innerHTML = `<div style="color:var(--red);font-size:.76rem;padding:16px">Failed to load services: ${esc(e.message)}</div>`;
-  }
-}
+async function adminLoadServices(){}
 window.adminLoadServices = adminLoadServices;
 
-function adminOpenAddService(){
-  _editingSvcId = null;
-  $('svc-editor-title').textContent = 'Add New Service';
-  $('svc-ed-id').value    = '';
-  $('svc-ed-name').value  = '';
-  $('svc-ed-desc').value  = '';
-  $('svc-ed-price').value = '';
-  $('svc-ed-icon').value  = 'fa-star';
-  $('svc-ed-cat').value   = 'general';
-  $('svc-ed-sort').value  = '';
-  $('svc-ed-active').checked = true;
-  $('svc-ed-del').style.display = 'none';
-  adminOpenSvcEditor();
-}
+function adminOpenAddService(){}
 window.adminOpenAddService = adminOpenAddService;
 
-async function adminOpenEditService(svcId){
-  try {
-    const { data: s, error } = await sb.from('services').select('*').eq('id', svcId).single();
-    if (error || !s) throw error || new Error('Not found');
-    _editingSvcId = svcId;
-    $('svc-editor-title').textContent = 'Edit Service';
-    $('svc-ed-id').value    = s.id;
-    $('svc-ed-name').value  = s.name || '';
-    $('svc-ed-desc').value  = s.description || '';
-    $('svc-ed-price').value = s.price_label || '';
-    $('svc-ed-icon').value  = s.icon || 'fa-star';
-    $('svc-ed-cat').value   = s.category || 'general';
-    $('svc-ed-sort').value  = s.sort_order || '';
-    $('svc-ed-active').checked = !!s.is_active;
-    $('svc-ed-del').style.display = 'flex';
-    adminOpenSvcEditor();
-  } catch(e){ toast(e.message||'Failed to load service.','er'); }
-}
+async function adminOpenEditService(svcId){}
 window.adminOpenEditService = adminOpenEditService;
 
-async function adminViewServiceDetail(svcId){
-  try{
-    const { data: s, error } = await sb.from('services').select('*').eq('id', svcId).single();
-    if (error || !s) throw error || new Error('Service not found');
-    // Count customers: distinct users who ordered this service (match by id, fallback to name)
-    const reqs = _allReqs.length ? _allReqs : (await sb.from('service_requests').select('user_id,service_id,service_name').order('created_at',{ascending:false})).data || [];
-    const matching = reqs.filter(r => r.service_id === svcId || (!r.service_id && r.service_name === s.name));
-    const customerIds = new Set(matching.map(r=>r.user_id));
-    const overlay = document.createElement('div');
-    overlay.style.cssText='position:fixed;inset:0;z-index:9900;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)';
-  overlay.className='nd-overlay';
-    overlay.innerHTML =
-      '<div style="background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--bd);width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;padding:20px 16px 40px">'
-      +'<div style="width:36px;height:4px;background:var(--bd2);border-radius:4px;margin:0 auto 16px"></div>'
-      +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
-      +'<div style="width:48px;height:48px;border-radius:12px;background:var(--gold-a8);border:1px solid var(--gold-a25);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0"><i class="fas '+esc(s.icon||'fa-star')+'"></i></div>'
-      +'<div><div style="font-family:var(--fd);font-size:1.05rem;color:var(--t1)">'+esc(s.name)+'</div><div style="font-size:.62rem;color:var(--t4);margin-top:2px">'+esc(s.category||'general')+' · '+esc(s.price_label||'—')+'</div></div>'
-      +'</div>'
-      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">'
-      +'<div style="background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px;text-align:center"><div style="font-family:var(--fd);font-size:1.4rem;color:var(--gold)">'+matching.length+'</div><div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Orders</div></div>'
-      +'<div style="background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px;text-align:center"><div style="font-family:var(--fd);font-size:1.4rem;color:var(--blue)">'+customerIds.size+'</div><div style="font-size:.54rem;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Customers</div></div>'
-      +'</div>'
-      +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">'
-      +'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-calendar-plus" style="color:var(--t4);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t3)">Created '+(s.created_at?fmt(s.created_at):'—')+'</span></div>'
-      +(s.updated_at?'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-pen-clip" style="color:var(--t4);width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t3)">Last edited '+fmtRel(s.updated_at)+'</span></div>':'')
-      +'<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px"><i class="fas fa-circle-check" style="color:'+(s.is_active?'var(--green)':'var(--t4)')+';width:16px;font-size:.78rem"></i><span style="font-size:.72rem;color:var(--t3)">Currently '+(s.is_active?'visible to customers':'hidden from customers')+'</span></div>'
-      +'</div>'
-      +(s.description?'<div style="font-size:.7rem;color:var(--t3);line-height:1.6;margin-bottom:16px;padding:10px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px">'+esc(s.description)+'</div>':'')
-      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">'
-      +'<button onclick="this.closest(\'.nd-overlay\').remove();adminOpenEditService(\''+esc(s.id)+'\')" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:var(--gold-a8);border:1px solid var(--gold-a25);border-radius:12px;color:var(--gold);font-size:.72rem;font-weight:600;cursor:pointer"><i class="fas fa-pen"></i> Edit</button>'
-      +'<button onclick="adminToggleServiceVisibility(\''+esc(s.id)+'\','+(!s.is_active)+',this)" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.3);border-radius:12px;color:#5aaeff;font-size:.72rem;font-weight:600;cursor:pointer"><i class="fas fa-eye'+(s.is_active?'-slash':'')+'"></i> '+(s.is_active?'Hide':'Show')+'</button>'
-      +'</div>'
-      +'<button onclick="adminDeleteServiceById(\''+esc(s.id)+'\',\''+esc((s.name||'').replace(/'/g,"\\'"))+'\')" style="width:100%;padding:11px;background:rgba(224,80,80,.1);border:1px solid rgba(224,80,80,.3);border-radius:12px;color:var(--red);font-size:.72rem;font-weight:600;cursor:pointer;margin-bottom:8px"><i class="fas fa-trash"></i> Delete Service</button>'
-      +'<button onclick="this.closest(\'.nd-overlay\').remove()" style="width:100%;padding:11px;background:var(--bg4);border:1px solid var(--bd);border-radius:12px;color:var(--t2);font-size:.76rem;cursor:pointer">Close</button>'
-      +'</div>';
-    document.body.appendChild(overlay);
-    overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-  }catch(e){ toast(e.message||'Failed to load service details.','er'); }
-}
+async function adminViewServiceDetail(svcId){}
 window.adminViewServiceDetail = adminViewServiceDetail;
 
-async function adminToggleServiceVisibility(svcId, makeActive, btn){
-  try{
-    const { error } = await sb.from('services').update({is_active:makeActive, updated_at:new Date().toISOString()}).eq('id',svcId);
-    if (error) throw error;
-    toast(makeActive?'Service is now visible to customers ✅':'Service hidden from customers','ok');
-    document.querySelector(".nd-overlay")?.remove();
-    await adminLoadServices();
-    await loadServices();
-  }catch(e){ toast(e.message||'Failed to update visibility.','er'); }
-}
+async function adminToggleServiceVisibility(svcId, makeActive, btn){}
 window.adminToggleServiceVisibility = adminToggleServiceVisibility;
 
-function adminDeleteServiceById(svcId, name){
-  popup('Delete Service','Permanently remove "'+name+'" from the catalogue? This cannot be undone.','nf',[
-    {label:'Cancel', fn:null, style:'btn-ghost'},
-    {label:'Delete', style:'btn-outline', fn: async ()=>{
-      try{
-        const { error } = await sb.from('services').delete().eq('id', svcId);
-        if (error) throw error;
-        toast('Service deleted.','nf');
-        document.querySelector(".nd-overlay")?.remove();
-        await adminLoadServices();
-        await loadServices();
-      }catch(e){ toast(e.message||'Delete failed.','er'); }
-    }}
-  ]);
-}
+function adminDeleteServiceById(svcId, name){}
 window.adminDeleteServiceById = adminDeleteServiceById;
 
 /* ── LOYALTY ADMIN TAB ───────────────────────────────────────────── */
@@ -6673,20 +5636,7 @@ function buildLoyaltyRows(){
   });
 }
 
-async function adminLoadLoyalty(){
-  const el = $('admin-loyalty-list');
-  if (!el) return;
-  el.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  try{
-    if (!_allUsers.length) await adminLoadAll();
-    _loyaltyRows = buildLoyaltyRows();
-    const totalPts = _loyaltyRows.reduce((s,r)=>s+r.points,0);
-    const totalRefs = _loyaltyRows.reduce((s,r)=>s+r.referredCount,0);
-    $('loy-total-pts') && ($('loy-total-pts').textContent = totalPts.toLocaleString());
-    $('loy-total-refs') && ($('loy-total-refs').textContent = totalRefs);
-    renderLoyaltyList(_loyaltyFilter);
-  }catch(e){ el.innerHTML = `<div style="color:var(--red);font-size:.76rem;padding:16px">Failed to load loyalty data: ${esc(e.message)}</div>`; }
-}
+async function adminLoadLoyalty(){}
 window.adminLoadLoyalty = adminLoadLoyalty;
 
 function filterLoyalty(f, el){
@@ -6726,38 +5676,7 @@ window.renderLoyaltyList = renderLoyaltyList;
 let _logsFilter = 'all';
 let _logsRows = [];
 
-async function adminLoadLogs(){
-  const el = $('admin-logs-list');
-  if (!el) return;
-  el.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  if (!_allUsers.length) { try { await adminLoadAll(); } catch(e){} }
-  const userName = id => (_allUsers||[]).find(u=>u.id===id)?.full_name || (_allUsers||[]).find(u=>u.id===id)?.email || 'Unknown';
-
-  const [auditRes, sysRes, notifRes] = await Promise.allSettled([
-    sb.from('admin_audit_log').select('*').order('created_at',{ascending:false}).limit(80),
-    sb.from('system_events').select('*').order('created_at',{ascending:false}).limit(80),
-    sb.from('notifications').select('*').eq('category','request').order('created_at',{ascending:false}).limit(80)
-  ]);
-
-  const audit = (auditRes.value?.data||[]).map(r=>({
-    _cat:'admin', created_at:r.created_at, icon:'fa-shield-halved', color:'var(--red)',
-    title: (r.action||'action').replace(/_/g,' '),
-    detail: `${userName(r.admin_id)} · ${r.target_table||''} ${r.target_id?('#'+String(r.target_id).slice(0,8)):''}`
-  }));
-  const sys = (sysRes.value?.data||[]).map(r=>({
-    _cat:'account', created_at:r.created_at, icon:'fa-user-gear', color:'#5aaeff',
-    title: (r.event_type||'event').replace(/_/g,' '),
-    detail: `${userName(r.user_id)} · ${r.description||''}`
-  }));
-  const ord = (notifRes.value?.data||[]).map(r=>({
-    _cat:'order', created_at:r.created_at, icon:'fa-list-check', color:'var(--gold)',
-    title: r.title||'Order update',
-    detail: `${userName(r.user_id)} · ${r.body||''}`
-  }));
-
-  _logsRows = [...audit, ...sys, ...ord].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  renderLogsList(_logsFilter);
-}
+async function adminLoadLogs(){}
 window.adminLoadLogs = adminLoadLogs;
 
 function filterLogs(f, el){
@@ -6785,413 +5704,25 @@ function renderLogsList(filter){
 }
 window.renderLogsList = renderLogsList;
 
-function adminOpenSvcEditor(){
-  const ed = $('admin-svc-editor');
-  if (!ed) return;
-  ed.style.visibility = 'visible';
-  ed.style.opacity    = '1';
-  ed.style.pointerEvents = 'all';
-  const sheet = $('svc-ed-sheet');
-  requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-      if (sheet) sheet.style.transform = 'translateY(0)';
-    });
-  });
-}
-function adminCloseSvcEditor(){
-  const ed = $('admin-svc-editor');
-  if (!ed) return;
-  const sheet = $('svc-ed-sheet');
-  if (sheet) sheet.style.transform = 'translateY(100%)';
-  setTimeout(()=>{
-    ed.style.visibility    = 'hidden';
-    ed.style.opacity       = '0';
-    ed.style.pointerEvents = 'none';
-  }, 310);
-}
+function adminOpenSvcEditor(){}
+function adminCloseSvcEditor(){}
 window.adminCloseSvcEditor = adminCloseSvcEditor;
 
-async function adminSaveService(){
-  const name  = ($('svc-ed-name')?.value||'').trim();
-  const desc  = ($('svc-ed-desc')?.value||'').trim();
-  const price = ($('svc-ed-price')?.value||'').trim();
-  const icon  = ($('svc-ed-icon')?.value||'fa-star').trim();
-  const cat   = $('svc-ed-cat')?.value || 'general';
-  const sort  = parseInt($('svc-ed-sort')?.value||'99') || 99;
-  const active= $('svc-ed-active')?.checked ?? true;
-  if (!name) { toast('Service name is required.','er'); return; }
-  try {
-    if (_editingSvcId) {
-      const { error } = await sb.from('services').update({
-        name, description:desc, price_label:price, icon, category:cat,
-        sort_order:sort, is_active:active, updated_at:new Date().toISOString()
-      }).eq('id', _editingSvcId);
-      if (error) throw error;
-      toast('Service updated ✅','ok');
-    } else {
-      const { error } = await sb.from('services').insert({
-        name, description:desc, price_label:price, icon, category:cat,
-        sort_order:sort, is_active:active,
-        created_by:_user?.id||null, created_at:new Date().toISOString(), updated_at:new Date().toISOString()
-      });
-      if (error) throw error;
-      toast('Service added ✅','ok');
-    }
-    adminCloseSvcEditor();
-    await adminLoadServices();
-    await loadServices(); // refresh user-facing catalogue too
-  } catch(e){ toast(e.message||'Save failed.','er'); }
-}
+async function adminSaveService(){}
 window.adminSaveService = adminSaveService;
 
-async function adminDeleteService(){
-  if (!_editingSvcId) return;
-  popup('Delete Service','This will permanently remove this service from the catalogue. This cannot be undone.','nf',[
-    {label:'Cancel', fn:null, style:'btn-ghost'},
-    {label:'Delete', fn: async ()=>{
-      try {
-        const { error } = await sb.from('services').delete().eq('id', _editingSvcId);
-        if (error) throw error;
-        toast('Service deleted.','nf');
-        adminCloseSvcEditor();
-        await adminLoadServices();
-        await loadServices();
-      } catch(e){ toast(e.message||'Delete failed.','er'); }
-    }, style:'btn-outline'}
-  ]);
-}
+async function adminDeleteService(){}
 window.adminDeleteService = adminDeleteService;
 
 /* ── ANALYTICS ────────────────────────────────────────────────── */
-async function adminLoadAnalytics(){
-  try {
-    const reqs = _allReqs.length ? _allReqs : (await sb.from('service_requests').select('*').order('created_at',{ascending:false})).data || [];
-    if (!_allReqs.length) _allReqs = reqs;
-
-    const completed = reqs.filter(r=>r.status==='completed');
-    const total = reqs.length || 1;
-    const compRate = Math.round(completed.length/total*100);
-
-    // Fetch reviews from DB
-    const { data: reviews } = await sb.from('feedback').select('rating,created_at').order('created_at',{ascending:false}).limit(200);
-    const avgRating = reviews?.length ? (reviews.reduce((s,r)=>s+(r.rating||0),0)/reviews.length).toFixed(1) : null;
-
-    // Estimate revenue from completed requests (using price from service_name lookup)
-    const revenueMap = {};
-    reqs.filter(r=>r.status==='completed').forEach(r=>{
-      const svc = STATIC_SERVICES?.find?.(s=>s.name===r.service_name);
-      const price = svc?.price_num || 0;
-      revenueMap[r.service_name] = (revenueMap[r.service_name]||0) + price;
-    });
-    const totalRevenue = Object.values(revenueMap).reduce((a,b)=>a+b,0);
-
-    // Avg response (created_at → updated_at on completed)
-    const responseTimes = reqs.filter(r=>r.status==='completed'&&r.updated_at&&r.created_at)
-      .map(r=>(new Date(r.updated_at)-new Date(r.created_at))/3600000);
-    const avgResponse = responseTimes.length ? (responseTimes.reduce((a,b)=>a+b,0)/responseTimes.length).toFixed(1) : null;
-
-    // KPI cards
-    const set = (id,v)=>{ const e=$(id); if(e) e.textContent=v; };
-    set('an-revenue', totalRevenue ? 'KES '+(totalRevenue.toLocaleString()) : 'KES —');
-    set('an-rating', avgRating ? avgRating+'★' : '—★');
-    set('an-completion', compRate+'%');
-    set('an-response', avgResponse ? avgResponse+'h' : '—h');
-    // Also update overview
-    set('as-revenue', totalRevenue ? 'KES '+(totalRevenue.toLocaleString()) : 'KES —');
-
-    // 30-day bar chart
-    const days30 = Array.from({length:30},(_,i)=>{ const d=new Date(); d.setDate(d.getDate()-29+i); return d.toISOString().split('T')[0]; });
-    const dayCounts = {}; days30.forEach(d=>dayCounts[d]=0);
-    reqs.forEach(r=>{ const d=(r.created_at||'').split('T')[0]; if(dayCounts[d]!==undefined) dayCounts[d]++; });
-    const maxDay = Math.max(...Object.values(dayCounts), 1);
-    const tlEl = $('analytics-timeline'), lblEl = $('analytics-timeline-labels');
-    if(tlEl) tlEl.innerHTML = days30.map((d,i)=>{
-      const h = Math.max(2, Math.round(dayCounts[d]/maxDay*80));
-      const isWeekend = [0,6].includes(new Date(d).getDay());
-      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end" title="${d}: ${dayCounts[d]}">
-        <div style="width:100%;height:${h}px;background:${isWeekend?'rgba(201,168,76,.4)':'linear-gradient(180deg,var(--gold),rgba(201,168,76,.2))'};border-radius:2px 2px 0 0"></div>
-      </div>`;
-    }).join('');
-    if(lblEl) lblEl.innerHTML = days30.map((d,i)=>`<div style="flex:1;text-align:center;font-size:.42rem;color:${i%5===0?'var(--t4)':'transparent'}">${i%5===0?d.slice(5):''}</div>`).join('');
-
-    // Top services
-    const svcCount = {}, svcRev = {};
-    reqs.forEach(r=>{ 
-      svcCount[r.service_name]=(svcCount[r.service_name]||0)+1;
-      if(r.status==='completed'){
-        const svc=STATIC_SERVICES?.find?.(s=>s.name===r.service_name);
-        svcRev[r.service_name]=(svcRev[r.service_name]||0)+(svc?.price_num||0);
-      }
-    });
-    const topSvcs = Object.entries(svcCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
-    const maxSvc = topSvcs[0]?.[1]||1;
-    const tEl = $('analytics-top-svcs');
-    if(tEl) tEl.innerHTML = topSvcs.length ? topSvcs.map(([name,count],i)=>`
-      <div style="display:flex;align-items:center;gap:8px">
-        <div style="font-size:.58rem;color:var(--t4);width:14px;text-align:right;flex-shrink:0">${i+1}</div>
-        <div style="font-size:.64rem;color:var(--t2);width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0">${esc(name)}</div>
-        <div style="flex:1;height:10px;background:var(--bg4);border-radius:5px;overflow:hidden">
-          <div style="height:100%;width:${Math.round(count/maxSvc*100)}%;background:linear-gradient(90deg,var(--gold),#f0a500);border-radius:5px;transition:width .6s ease"></div>
-        </div>
-        <div style="font-size:.62rem;color:var(--gold);font-weight:700;min-width:22px;text-align:right">${count}</div>
-      </div>`).join('') : '<div style="font-size:.72rem;color:var(--t4);text-align:center;padding:12px">No data yet</div>';
-
-    // Status breakdown
-    const statuses = {pending:'var(--gold)',in_progress:'var(--blue)',completed:'var(--green)',ready:'#a78bfa',cancelled:'var(--red)'};
-    const sEl = $('analytics-status');
-    if(sEl) sEl.innerHTML = Object.entries(statuses).map(([st,col])=>{
-      const n=reqs.filter(r=>r.status===st).length, pct=Math.round(n/total*100);
-      return `<div style="display:flex;align-items:center;gap:8px">
-        <div style="width:80px;font-size:.6rem;color:var(--t3);text-transform:capitalize;flex-shrink:0">${st.replace('_',' ')}</div>
-        <div style="flex:1;height:10px;background:var(--bg4);border-radius:5px;overflow:hidden">
-          <div style="height:100%;width:${pct}%;background:${col};border-radius:5px"></div>
-        </div>
-        <div style="font-size:.6rem;color:${col};font-weight:700;min-width:52px;text-align:right">${n} · ${pct}%</div>
-      </div>`;
-    }).join('');
-
-    // Revenue by service
-    const topRev = Object.entries(svcRev).sort((a,b)=>b[1]-a[1]).slice(0,6);
-    const maxRev = topRev[0]?.[1]||1;
-    const rEl = $('analytics-revenue-svcs');
-    if(rEl) rEl.innerHTML = topRev.length ? topRev.map(([name,rev])=>`
-      <div style="display:flex;align-items:center;gap:8px">
-        <div style="font-size:.64rem;color:var(--t2);width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0">${esc(name)}</div>
-        <div style="flex:1;height:8px;background:var(--bg4);border-radius:4px;overflow:hidden">
-          <div style="height:100%;width:${Math.round(rev/maxRev*100)}%;background:linear-gradient(90deg,#25D366,#1a9e4d);border-radius:4px"></div>
-        </div>
-        <div style="font-size:.62rem;color:#25D366;font-weight:700;min-width:56px;text-align:right">KES ${rev.toLocaleString()}</div>
-      </div>`).join('') : '<div style="font-size:.7rem;color:var(--t4);text-align:center;padding:10px">No completed services yet</div>';
-
-    // Reviews summary
-    const revEl = $('analytics-reviews-summary');
-    if(revEl && reviews){
-      const dist = [5,4,3,2,1].map(s=>({s,n:reviews.filter(r=>r.rating===s).length}));
-      const maxR = Math.max(...dist.map(d=>d.n),1);
-      revEl.innerHTML = `
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-          <div style="text-align:center">
-            <div style="font-family:var(--fd);font-size:2.2rem;color:#ffc81e">${avgRating||'—'}</div>
-            <div style="color:#ffc81e;font-size:.8rem;letter-spacing:1px">${avgRating?'★'.repeat(Math.round(avgRating)):''}</div>
-            <div style="font-size:.58rem;color:var(--t4);margin-top:2px">${reviews.length} reviews</div>
-          </div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:4px">
-            ${dist.map(({s,n})=>`<div style="display:flex;align-items:center;gap:5px">
-              <div style="font-size:.56rem;color:var(--t4);width:12px">${s}</div>
-              <div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;overflow:hidden">
-                <div style="height:100%;width:${Math.round(n/maxR*100)}%;background:#ffc81e;border-radius:4px"></div>
-              </div>
-              <div style="font-size:.56rem;color:var(--t4);min-width:16px;text-align:right">${n}</div>
-            </div>`).join('')}
-          </div>
-        </div>`;
-    }
-
-    // User growth
-    const users = _allUsers.length ? _allUsers : (await sb.from('profiles').select('id,created_at,role').order('created_at',{ascending:false})).data||[];
-    const uEl = $('analytics-users');
-    if(uEl) uEl.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-        ${[['Total',users.length,'var(--t1)'],
-           ['This Week',users.filter(u=>(Date.now()-new Date(u.created_at))<7*864e5).length,'var(--green)'],
-           ['This Month',users.filter(u=>(Date.now()-new Date(u.created_at))<30*864e5).length,'var(--blue)'],
-           ['Agents',users.filter(u=>u.role==='agent').length,'var(--gold)']]
-          .map(([lbl,n,col])=>`
-          <div style="background:var(--bg4);border:1px solid var(--bd);border-radius:var(--r);padding:10px;text-align:center">
-            <div style="font-family:var(--fd);font-size:1.4rem;color:${col}">${n}</div>
-            <div style="font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">${lbl}</div>
-          </div>`).join('')}
-      </div>`;
-
-    // Agent pipeline
-    const { data: agentApps } = await sb.from('agent_applications').select('status,created_at');
-    const agEl = $('analytics-agents');
-    if(agEl && agentApps){
-      const pending=agentApps.filter(a=>a.status==='pending').length;
-      const approved=agentApps.filter(a=>a.status==='approved').length;
-      const rejected=agentApps.filter(a=>a.status==='rejected').length;
-      agEl.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-        <div style="background:var(--bg4);border:1px solid rgba(201,168,76,.3);border-radius:var(--r);padding:10px;text-align:center">
-          <div style="font-family:var(--fd);font-size:1.4rem;color:var(--gold)">${pending}</div>
-          <div style="font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Pending</div>
-        </div>
-        <div style="background:var(--bg4);border:1px solid rgba(50,180,100,.3);border-radius:var(--r);padding:10px;text-align:center">
-          <div style="font-family:var(--fd);font-size:1.4rem;color:var(--green)">${approved}</div>
-          <div style="font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Approved</div>
-        </div>
-        <div style="background:var(--bg4);border:1px solid rgba(224,80,80,.25);border-radius:var(--r);padding:10px;text-align:center">
-          <div style="font-family:var(--fd);font-size:1.4rem;color:var(--red)">${rejected}</div>
-          <div style="font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Rejected</div>
-        </div>
-      </div>`;
-    }
-
-  } catch(e){ toast('Analytics error: '+e.message,'er'); }
-}
+async function adminLoadAnalytics(){}
 window.adminLoadAnalytics = adminLoadAnalytics;
 
 /* ── AGENTS ───────────────────────────────────────────────────── */
-async function adminLoadAgents(){
-  const al = $('admin-agents-list');
-  if (!al) return;
-  al.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  try {
-    const { data, error } = await sb.from('agent_applications').select('*').order('created_at',{ascending:false});
-    if (error) throw error;
-    if (!data?.length){ al.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-user-tie"></i><p>No agent applications yet</p></div>'; return; }
-    al.innerHTML = data.map(a=>{
-      const wa = (a.phone||'').replace(/[^0-9]/g,'');
-      const waNum = wa.startsWith('0')?'254'+wa.slice(1):wa.startsWith('254')?wa:'254'+wa;
-      const isPending = (a.status||'pending')==='pending';
-      return `<div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:13px;${a.status==='approved'?'border-color:rgba(50,180,100,.35)':a.status==='rejected'?'border-color:rgba(224,80,80,.25)':''}">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="font-size:.8rem;font-weight:600;color:var(--t1)">${esc(a.name||'Unknown')}</div>
-          <span class="req-badge ${esc(a.status||'pending')}" style="font-size:.54rem">${esc(a.status||'pending')}</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px;font-size:.64rem;color:var(--t3);margin-bottom:10px">
-          ${a.email?`<div style="display:flex;align-items:center;gap:6px"><i class="fas fa-envelope" style="width:13px;color:var(--gold)"></i>${esc(a.email)}</div>`:''}
-          ${a.phone?`<div style="display:flex;align-items:center;gap:6px"><i class="fas fa-phone" style="width:13px;color:#25D366"></i>${esc(a.phone)}</div>`:''}
-          ${a.location?`<div style="display:flex;align-items:center;gap:6px"><i class="fas fa-map-marker-alt" style="width:13px;color:var(--gold)"></i>${esc(a.location)}</div>`:''}
-          ${a.channel?`<div style="display:flex;align-items:center;gap:6px"><i class="fas fa-bullhorn" style="width:13px;color:var(--blue)"></i>${esc(a.channel)}</div>`:''}
-          ${a.bio?`<div style="color:var(--t2);line-height:1.55;margin-top:4px;padding:8px;background:var(--bg4);border-radius:6px">${esc(a.bio)}</div>`:''}
-          <div style="color:var(--t4)">${fmtRel(a.created_at)}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
-          ${a.phone?`<a href="tel:${esc(a.phone.replace(/[^0-9+]/g,''))}" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.25);border-radius:8px;color:#5aaeff;text-decoration:none;font-size:.64rem;font-weight:600"><i class="fas fa-phone"></i> Call</a><a href="https://wa.me/${waNum}" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);border-radius:8px;color:#25D366;text-decoration:none;font-size:.64rem;font-weight:600"><i class="fab fa-whatsapp"></i> WhatsApp</a>`:'<div></div><div></div>'}
-        </div>
-        ${isPending?`<div style="display:flex;gap:6px">
-          <button class="btn btn-ghost btn-xs" style="flex:1" onclick="adminSetAgentStatus('${esc(a.id)}','rejected')"><i class="fas fa-times"></i> Reject</button>
-          <button class="btn btn-gold btn-xs" style="flex:2" onclick="adminSetAgentStatus('${esc(a.id)}','approved')"><i class="fas fa-check"></i> Approve & Notify</button>
-        </div>`:
-        a.status==='approved'?`<div style="display:flex;gap:6px;margin-top:4px">
-          <div style="flex:1;font-size:.6rem;color:var(--green);display:flex;align-items:center;gap:4px"><i class="fas fa-check-circle"></i> Approved ${a.reviewed_at?'· '+fmtRel(a.reviewed_at):''}</div>
-          <button class="btn btn-xs" style="background:rgba(255,165,0,.12);border:1px solid rgba(255,165,0,.3);color:#ffa500;font-size:.6rem" onclick="adminSetAgentStatus('${esc(a.id)}','suspended')"><i class="fas fa-pause-circle"></i> Suspend</button>
-          <button class="btn btn-ghost btn-xs" onclick="adminSetAgentStatus('${esc(a.id)}','rejected')"><i class="fas fa-ban"></i> Revoke</button>
-        </div>`:
-        a.status==='suspended'?`<div style="display:flex;gap:6px;margin-top:4px">
-          <div style="flex:1;font-size:.6rem;color:#ffa500;display:flex;align-items:center;gap:4px"><i class="fas fa-pause-circle"></i> Suspended</div>
-          <button class="btn btn-gold btn-xs" onclick="adminSetAgentStatus('${esc(a.id)}','approved')"><i class="fas fa-play-circle"></i> Reinstate</button>
-          <button class="btn btn-ghost btn-xs" onclick="adminSetAgentStatus('${esc(a.id)}','rejected')"><i class="fas fa-ban"></i> Revoke</button>
-        </div>`:
-        `<div style="font-size:.62rem;color:var(--red);display:flex;align-items:center;gap:4px;margin-top:4px"><i class="fas fa-ban"></i> Rejected ${a.reviewed_at?'· '+fmtRel(a.reviewed_at):''}
-          <button class="btn btn-gold btn-xs" style="margin-left:auto" onclick="adminSetAgentStatus('${esc(a.id)}','approved')">Reconsider</button>
-        </div>`}
-      </div>`;
-    }).join('');
-  } catch(e){ al.innerHTML=`<div style="color:var(--red);padding:16px;font-size:.76rem">Failed: ${esc(e.message)}</div>`; }
-}
+async function adminLoadAgents(){}
 window.adminLoadAgents = adminLoadAgents;
 
-async function adminSetAgentStatus(id, status){
-  try {
-    await sb.from('agent_applications').update({ status, reviewed_at: new Date().toISOString(), reviewed_by: _user?.id||null }).eq('id', id);
-
-    // Fetch application details
-    const { data: apps } = await sb.from('agent_applications').select('*').eq('id', id).limit(1);
-    const app = apps?.[0];
-
-    if (status === 'suspended' && app) {
-      if (app.user_id) await sb.from('profiles').update({role:'suspended'}).eq('id',app.user_id).catch(()=>{});
-      if (app.phone) {
-        const wa=(app.phone||'').replace(/[^0-9]/g,'');
-        const num=wa.startsWith('0')?'254'+wa.slice(1):wa.startsWith('254')?wa:'254'+wa;
-        const msg=encodeURIComponent(`Hello ${app.name||''}!\n\nYour NovaDeskOnline Agent account has been temporarily suspended. Please contact us for more information.\n\n— NovaDeskOnline`);
-        setTimeout(()=>window.open(`https://wa.me/${num}?text=${msg}`,'_blank'),500);
-      }
-      toast('Agent suspended. Notification sent.','nf',3000);
-      adminLoadAgents(); return;
-    }
-    if (status === 'approved' && app) {
-      // Update user role to 'agent' if they have an account
-      if (app.user_id) {
-        await sb.from('profiles').update({ role: 'agent', updated_at: new Date().toISOString() }).eq('id', app.user_id);
-      }
-
-      // Send in-app notification
-      if (app.user_id) {
-        await sb.from('notifications').insert({
-          user_id: app.user_id,
-          type: 'agent_approved',
-          category: 'system',
-          title: '🎉 Agent Application Approved!',
-          body: 'Congratulations! Your NovaDeskOnline Agent application has been approved. Your account is now active.',
-          read: false,
-          created_at: new Date().toISOString()
-        });
-      }
-
-      // WhatsApp congratulations message
-      if (app.phone) {
-        const wa = app.phone.replace(/[^0-9]/g,'');
-        const num = wa.startsWith('0')?'254'+wa.slice(1):wa.startsWith('254')?wa:'254'+wa;
-        const msg = encodeURIComponent(
-          `Hello ${app.name||''}! 🎉
-
-`+
-          `*NovaDeskOnline — Agent Application Approved!*
-
-`+
-          `Congratulations! Your application to become a NovaDeskOnline Agent has been *approved* ✅
-
-`+
-          `Your account is now active. You can log in and start using your agent features.
-
-`+
-          `Welcome to the team! 🚀
-
-`+
-          `— NovaDeskOnline Team
-${window.location.origin}`
-        );
-        setTimeout(()=>window.open(`https://wa.me/${num}?text=${msg}`,'_blank'), 500);
-      }
-
-      // Also try email via mailto (or Supabase email function if configured)
-      if (app.email) {
-        const subject = encodeURIComponent('NovaDeskOnline — Agent Application Approved!');
-        const body = encodeURIComponent(
-          `Hello ${app.name||''},
-
-Congratulations! Your NovaDeskOnline Agent application has been approved.
-
-Your account is now active and you can begin using your agent features.
-
-Welcome to the team!
-
-— NovaDeskOnline`
-        );
-        setTimeout(()=>window.open(`mailto:${app.email}?subject=${subject}&body=${body}`,'_blank'), 1200);
-      }
-
-      await sendNativeNotif('Agent Approved ✅', `${app.name||'Applicant'} has been approved as an agent`);
-      toast('Agent approved! WhatsApp & email notifications sent ✅','ok',5000);
-
-    } else if (status === 'rejected' && app) {
-      // WhatsApp rejection message
-      if (app.phone) {
-        const wa = app.phone.replace(/[^0-9]/g,'');
-        const num = wa.startsWith('0')?'254'+wa.slice(1):wa.startsWith('254')?wa:'254'+wa;
-        const msg = encodeURIComponent(
-          `Hello ${app.name||''}!
-
-Thank you for applying to become a NovaDeskOnline Agent.
-
-After reviewing your application, we're unable to approve it at this time. You're welcome to apply again in the future.
-
-Thank you for your interest!
-
-— NovaDeskOnline Team`
-        );
-        setTimeout(()=>window.open(`https://wa.me/${num}?text=${msg}`,'_blank'), 500);
-      }
-      toast('Agent rejected. Notification sent.','nf');
-    } else {
-      toast(`Agent status updated to ${status}`,'ok');
-    }
-
-    adminLoadAgents();
-  } catch(e){ toast(e.message||'Failed','er'); }
-}
+async function adminSetAgentStatus(id, status){}
 window.adminSetAgentStatus = adminSetAgentStatus;
 
 /* ── INSTITUTIONS ─────────────────────────────────────────────── */
@@ -7347,231 +5878,35 @@ window.requestNotifPermission = requestNotifPermission;
 
 
 /* ── INSTITUTIONS ──────────────────────────────────────────────── */
-async function adminLoadInstitutions(){
-  const il  = $('admin-inst-list');
-  const iac = $('admin-inst-accounts');
-  if(il)  il.innerHTML  = '<div style="text-align:center;padding:16px"><span class="spin"></span></div>';
-  if(iac) iac.innerHTML = '<div style="text-align:center;padding:16px"><span class="spin"></span></div>';
-  try {
-    const { data: accounts } = await sb.from('institution_profiles').select('*').order('created_at',{ascending:false});
-    if(!iac) {}
-    else if(!accounts?.length) iac.innerHTML='<div class="empty-state" style="padding:20px"><i class="fas fa-building-columns"></i><p>No registered institutions yet</p></div>';
-    else iac.innerHTML = accounts.map(a=>{
-      const aPhone = a.whatsapp_number||a.phone||'';
-      const aRaw = aPhone.replace(/[^0-9]/g,'');
-      const aWaNum = aRaw.startsWith('0')?'254'+aRaw.slice(1):aRaw.startsWith('254')?aRaw:'254'+aRaw;
-      const aTel = aPhone.replace(/[^0-9+]/g,'');
-      return `<div style="background:rgba(255,165,0,.04);border:1px solid rgba(255,165,0,.22);border-radius:var(--r);padding:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,165,0,.12);display:flex;align-items:center;justify-content:center;color:#ffa500;flex-shrink:0"><i class="fas fa-building-columns" style="font-size:.75rem"></i></div>
-            <div>
-              <div style="font-size:.78rem;font-weight:600;color:var(--t1)">${esc(a.institution_name||a.inst_name||'Unknown')}</div>
-              <div style="font-size:.58rem;color:#ffa500">${esc(a.institution_type||a.inst_type||'Institution')}</div>
-            </div>
-          </div>
-          <span style="font-size:.52rem;padding:2px 8px;border-radius:20px;background:rgba(50,180,100,.1);color:var(--green);border:1px solid rgba(50,180,100,.25)">${esc(a.status||'active')}</span>
-        </div>
-        <div style="font-size:.62rem;color:var(--t3);display:flex;flex-direction:column;gap:3px;margin-bottom:10px">
-          ${a.email?`<div><i class="fas fa-envelope" style="width:14px;color:var(--t4)"></i> ${esc(a.email)}</div>`:''}
-          ${aPhone?`<div><i class="fab fa-whatsapp" style="width:14px;color:#25d366"></i> ${esc(aPhone)}</div>`:''}
-          ${a.location?`<div><i class="fas fa-map-marker-alt" style="width:14px;color:var(--t4)"></i> ${esc(a.location)}</div>`:''}
-          ${a.contact_person?`<div><i class="fas fa-person" style="width:14px;color:var(--t4)"></i> ${esc(a.contact_person)}</div>`:''}
-          <div style="color:var(--t4)">${fmtRel(a.created_at)}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
-          ${aPhone?`<a href="tel:${aTel}" style="display:flex;align-items:center;justify-content:center;gap:4px;padding:7px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.25);border-radius:8px;color:#5aaeff;text-decoration:none;font-size:.6rem;font-weight:600"><i class="fas fa-phone"></i>Call</a>`:'<div></div>'}
-          ${aPhone?`<a href="https://wa.me/${aWaNum}" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:4px;padding:7px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);border-radius:8px;color:#25D366;text-decoration:none;font-size:.6rem;font-weight:600"><i class="fab fa-whatsapp"></i>WA</a>`:'<div></div>'}
-          <button class="btn btn-ghost btn-xs" style="font-size:.6rem" onclick="adminSetInstAccountStatus('${esc(a.id)}','${a.status==='active'?'suspended':'active'}')"><i class="fas fa-${a.status==='active'?'pause':'play'}"></i> ${a.status==='active'?'Suspend':'Activate'}</button>
-        </div>
-      </div>`;
-    }).join('');
-  } catch(e) {
-    const isMissing=e.message?.includes('schema cache')||e.message?.includes('does not exist');
-    if(iac) iac.innerHTML=isMissing?schemaErrHtml('institution_profiles'):'<div style="color:var(--red);font-size:.72rem;padding:10px">'+esc(e.message)+'</div>';
-  }
-  try {
-    const { data } = await sb.from('institution_requests').select('*').order('created_at',{ascending:false});
-    if(!il) return;
-    if(!data?.length){ il.innerHTML='<div class="empty-state" style="padding:20px"><i class="fas fa-inbox"></i><p>No institution requests yet</p></div>'; return; }
-    il.innerHTML = data.map(r=>`
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-          <div style="font-size:.76rem;font-weight:600;color:var(--t1)">${esc(r.service_name||r.service||'Service')}</div>
-          <span class="req-badge ${esc(r.status||'pending')}" style="font-size:.54rem">${esc(r.status||'pending')}</span>
-        </div>
-        <div style="font-size:.62rem;color:var(--t3);display:flex;flex-direction:column;gap:3px;margin-bottom:8px">
-          ${r.institution_id?`<div><i class="fas fa-building-columns" style="width:14px;color:#ffa500"></i> Institution Order</div>`:''}
-          ${r.quantity?`<div><i class="fas fa-hashtag" style="width:14px;color:var(--t4)"></i> Qty: ${esc(String(r.quantity))}</div>`:''}
-          ${r.deadline?`<div style="color:#ffa500"><i class="fas fa-calendar-clock" style="width:14px"></i> Due: ${fmtRel(r.deadline)}</div>`:''}
-          ${r.details?`<div style="color:var(--t2);margin-top:3px">${esc((r.details||'').substring(0,80))}</div>`:''}
-          <div style="color:var(--t4)">${fmtRel(r.created_at)}</div>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-ghost btn-xs" style="color:var(--red)" onclick="adminDeleteInstRequest('${esc(r.id)}')"><i class="fas fa-trash"></i></button>
-          <button class="btn btn-ghost btn-xs" onclick="adminSetInstStatus('${esc(r.id)}','in_progress')"><i class="fas fa-gear"></i> In Progress</button>
-          <button class="btn btn-gold btn-xs" style="flex:1" onclick="adminSetInstStatus('${esc(r.id)}','completed')"><i class="fas fa-check"></i> Complete</button>
-        </div>
-      </div>`).join('');
-  } catch(e) { if(il) il.innerHTML=`<div style="color:var(--red);font-size:.72rem;padding:10px">${esc(e.message)}</div>`; }
-}
+async function adminLoadInstitutions(){}
 window.adminLoadInstitutions = adminLoadInstitutions;
 
-async function adminSetInstAccountStatus(id, status){
-  try{ await sb.from('institution_profiles').update({status}).eq('id',id); toast('Status updated ✅','ok'); adminLoadInstitutions(); }
-  catch(e){ toast(e.message||'Failed','er'); }
-}
+async function adminSetInstAccountStatus(id, status){}
 window.adminSetInstAccountStatus = adminSetInstAccountStatus;
 
-async function adminSetInstStatus(id, status){
-  try{ await sb.from('institution_requests').update({status,updated_at:new Date().toISOString()}).eq('id',id); toast('Updated ✅','ok'); adminLoadInstitutions(); }
-  catch(e){ toast(e.message||'Failed','er'); }
-}
+async function adminSetInstStatus(id, status){}
 window.adminSetInstStatus = adminSetInstStatus;
 
-async function adminDeleteInstRequest(id){
-  popup('Delete?','Remove this institution request permanently.','er',[
-    {label:'Cancel',fn:null,style:'btn-ghost'},
-    {label:'Delete',fn:async()=>{ try{ await sb.from('institution_requests').delete().eq('id',id); toast('Deleted','nf'); adminLoadInstitutions(); }catch(e){toast(e.message,'er');} },style:'btn-outline'}
-  ]);
-}
+async function adminDeleteInstRequest(id){}
 window.adminDeleteInstRequest = adminDeleteInstRequest;
 
-function adminOpenInstEditor(){
-  const overlay = document.createElement('div');
-  overlay.style.cssText='position:fixed;inset:0;z-index:9960;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center';
-  overlay.innerHTML=`
-    <div style="background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--bd);width:100%;max-width:500px;padding:20px 16px 40px">
-      <div style="width:36px;height:4px;background:var(--bd2);border-radius:4px;margin:0 auto 16px"></div>
-      <div style="font-size:.82rem;font-weight:700;color:var(--t1);margin-bottom:16px">Add Institution</div>
-      <div class="fg"><label class="flbl">Institution Name *</label><input class="fi" id="inst-ed-name" type="text" placeholder="e.g. Kemera High School" maxlength="80"></div>
-      <div class="fg"><label class="flbl">Type</label>
-        <select class="fi" id="inst-ed-type"><option value="school">School</option><option value="business">Business</option><option value="ngo">NGO</option><option value="church">Church</option><option value="other">Other</option></select>
-      </div>
-      <div class="fg"><label class="flbl">Email</label><input class="fi" id="inst-ed-email" type="email" placeholder="office@institution.com"></div>
-      <div class="fg"><label class="flbl">WhatsApp / Phone</label><input class="fi" id="inst-ed-wa" type="text" placeholder="0712345678"></div>
-      <div class="fg"><label class="flbl">Contact Person</label><input class="fi" id="inst-ed-contact" type="text" placeholder="Representative name"></div>
-      <div class="fg"><label class="flbl">Location</label><input class="fi" id="inst-ed-loc" type="text" placeholder="Kemera, Nyamira"></div>
-      <button onclick="adminSaveNewInstitution(this)" style="width:100%;padding:13px;background:var(--gold);color:#000;border:none;border-radius:14px;font-size:.82rem;font-weight:700;cursor:pointer"><i class="fas fa-check"></i> Add Institution</button>
-      <button onclick="this.closest('[style*=position]').remove()" style="width:100%;padding:10px;background:transparent;border:1px solid var(--bd);border-radius:12px;color:var(--t3);font-size:.76rem;cursor:pointer;margin-top:8px">Cancel</button>
-    </div>`;
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click',e=>{ if(e.target===overlay) overlay.remove(); });
-}
+function adminOpenInstEditor(){}
 window.adminOpenInstEditor = adminOpenInstEditor;
 
-async function adminSaveNewInstitution(btn){
-  const name=$('inst-ed-name')?.value?.trim();
-  if(!name){toast('Institution name is required','er');return;}
-  if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> Saving…';}
-  try{
-    await sb.from('institution_profiles').insert({
-      institution_name:name, institution_type:$('inst-ed-type')?.value||'other',
-      email:$('inst-ed-email')?.value?.trim()||null, whatsapp_number:$('inst-ed-wa')?.value?.trim()||null,
-      contact_person:$('inst-ed-contact')?.value?.trim()||null, location:$('inst-ed-loc')?.value?.trim()||null,
-      status:'active', created_at:new Date().toISOString()
-    });
-    toast('Institution added ✅','ok');
-    btn?.closest('[style*="position"]')?.remove();
-    adminLoadInstitutions();
-  }catch(e){toast(e.message||'Failed','er');if(btn){btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Add Institution';}}
-}
+async function adminSaveNewInstitution(btn){}
 window.adminSaveNewInstitution = adminSaveNewInstitution;
 
 /* ── LEGAL ─────────────────────────────────────────────────────── */
-async function adminLoadLegal(){
-  try{
-    const{data,error}=await sb.from('app_settings').select('key,value,updated_at').in('key',['terms_content','privacy_content']);
-    if(error) throw error;
-    if(data) data.forEach(row=>{
-      if(row.key==='terms_content'){
-        const el=$('adm-terms-content');if(el)el.value=row.value||'';
-        const le=$('adm-terms-lastedit'); if(le) le.textContent = row.updated_at ? 'Last edited '+fmtRel(row.updated_at) : 'Never edited';
-      }
-      if(row.key==='privacy_content'){
-        const el=$('adm-privacy-content');if(el)el.value=row.value||'';
-        const le=$('adm-privacy-lastedit'); if(le) le.textContent = row.updated_at ? 'Last edited '+fmtRel(row.updated_at) : 'Never edited';
-      }
-    });
-  }catch(e){toast('Could not load legal content: '+(e.message||''),'er');}
-  try{
-    const{data:consents}=await sb.from('user_consents').select('user_id,type,accepted_at').order('accepted_at',{ascending:false}).limit(30);
-    const logEl=$('adm-consent-log');
-    if(!logEl)return;
-    if(!consents?.length){logEl.innerHTML='<div style="font-size:.72rem;color:var(--t4);text-align:center;padding:10px">No acceptances recorded yet.</div>';return;}
-    logEl.innerHTML=consents.map(c=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.66rem">
-      <div style="color:var(--t2)">${c.type==='terms'?'📋 Terms':'🔒 Privacy'}</div>
-      <div style="color:var(--t4)">${esc((c.user_id||'').substring(0,8))}…</div>
-      <div style="color:var(--t4)">${fmtRel(c.accepted_at)}</div></div>`).join('');
-  }catch(e){}
-}
+async function adminLoadLegal(){}
 window.adminLoadLegal = adminLoadLegal;
 
-function adminPreviewLegal(type){
-  const val = $(type==='terms'?'adm-terms-content':'adm-privacy-content')?.value || '';
-  const displayEl = $(type==='terms'?'terms-content-display':'privacy-content-display');
-  if (displayEl) {
-    displayEl.innerHTML = val.trim()
-      ? esc(val).split(/\n{2,}/).map(p=>`<p style="margin-bottom:12px;white-space:pre-wrap">${p}</p>`).join('')
-      : `<p style="color:var(--t4)">Nothing saved yet — write your ${type==='terms'?'Terms & Conditions':'Privacy Policy'} above and hit Save to preview it here.</p>`;
-  }
-  openModal(type==='terms'?'terms-modal':'privacy-modal');
-}
+function adminPreviewLegal(type){}
 window.adminPreviewLegal = adminPreviewLegal;
 
-async function adminSaveLegal(type){
-  const key=type==='terms'?'terms_content':'privacy_content';
-  const btn=$(type==='terms'?'adm-terms-savebtn':'adm-privacy-savebtn');
-  const msgEl=$(type==='terms'?'adm-terms-savemsg':'adm-privacy-savemsg');
-  const label = type==='terms'?'Terms & Conditions':'Privacy Policy';
-  const taEl = $(type==='terms'?'adm-terms-content':'adm-privacy-content');
-  // Keep any embedded "Last updated: <date>" line in sync with today automatically
-  const todayStr = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
-  let val = taEl?.value || '';
-  const lastUpdatedRe = /Last updated:\s*\d{1,2}\s+\w+\s+\d{4}/i;
-  if (lastUpdatedRe.test(val)) {
-    val = val.replace(lastUpdatedRe, 'Last updated: '+todayStr);
-    if (taEl) taEl.value = val; // reflect the synced date back into the textarea too
-  }
-  if (msgEl) msgEl.style.display='none';
-  if (btn){ btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving…'; }
-  try{
-    // Fetch the previous value first so we can log a real diff, even if no DB trigger exists yet
-    const { data: prevRow } = await sb.from('app_settings').select('value').eq('key',key).maybeSingle();
-    const{error}=await sb.from('app_settings').upsert({key,value:val,updated_at:new Date().toISOString()},{onConflict:'key'});
-    if(error)throw error;
-    try {
-      await sb.from('legal_edit_history').insert({
-        doc_key:key, old_value:prevRow?.value||null, new_value:val,
-        edited_by:_user?.id||null, edited_by_name:_profile?.full_name||'Admin', edited_at:new Date().toISOString()
-      });
-    } catch(histErr) { /* ok if this table doesn't exist yet — the save itself already succeeded */ }
-    toast(`${label} saved ✅`,'ok',3500);
-    if (msgEl){ msgEl.style.display='block'; msgEl.textContent='✅ Saved successfully just now.'; }
-    const le=$(type==='terms'?'adm-terms-lastedit':'adm-privacy-lastedit');
-    if (le) le.textContent = 'Last edited just now';
-  }catch(e){
-    toast(e.message||'Save failed','er');
-    if (msgEl){ msgEl.style.display='block'; msgEl.style.background='rgba(224,80,80,.08)'; msgEl.style.borderColor='rgba(224,80,80,.25)'; msgEl.style.color='var(--red)'; msgEl.textContent='❌ '+(e.message||'Save failed.'); }
-  }finally{
-    if (btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-save"></i> Save '+(type==='terms'?'Terms':'Privacy'); }
-  }
-}
+async function adminSaveLegal(type){}
 window.adminSaveLegal = adminSaveLegal;
 
-async function adminShowLegalHistory(key, label){
-  popup(label+' — Edit History', 'Loading…', 'nf', [{label:'Close', fn:null, style:'btn-ghost'}]);
-  try{
-    const { data, error } = await sb.from('legal_edit_history').select('edited_by_name,edited_at').eq('doc_key',key).order('edited_at',{ascending:false}).limit(20);
-    if (error) throw error;
-    const html = (data&&data.length)
-      ? '<div style="display:flex;flex-direction:column;gap:8px;text-align:left">' + data.map(h=>`<div style="padding:8px 10px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;font-size:.7rem"><span style="color:var(--t1);font-weight:600">${fmt(h.edited_at)}</span><br><span style="color:var(--t4)">by ${esc(h.edited_by_name||'Admin')}</span></div>`).join('') + '</div>'
-      : 'No edit history recorded yet. History starts tracking from your next save.';
-    popup(label+' — Edit History', html, 'nf', [{label:'Close', fn:null, style:'btn-ghost'}]);
-  }catch(e){
-    popup(label+' — Edit History', 'History isn\'t available yet — run the schema_upgrade.sql migration to enable it.', 'nf', [{label:'Close', fn:null, style:'btn-ghost'}]);
-  }
-}
+async function adminShowLegalHistory(key, label){}
 window.adminShowLegalHistory = adminShowLegalHistory;
 
 /* ── SECURITY TAB ──────────────────────────────────────────────── */
@@ -7743,143 +6078,22 @@ function schemaErrHtml(tableName){
 }
 window.schemaErrHtml = schemaErrHtml;
 
-async function adminToggleReviewVisibility(id, makeVisible){
-  try{
-    const { error } = await sb.from('feedback').update({visible:makeVisible}).eq('id',id);
-    if (error) throw error;
-    toast(makeVisible?'Review shown ✅':'Review hidden','ok');
-    adminLoadReviews();
-  }catch(e){ toast(e.message||'Could not update review.','er'); }
-}
+async function adminToggleReviewVisibility(id, makeVisible){}
 window.adminToggleReviewVisibility = adminToggleReviewVisibility;
 
-function adminDeleteReview(id){
-  popup('Delete Review','This permanently removes this review. This cannot be undone.','er',[
-    {label:'Cancel', fn:null, style:'btn-ghost'},
-    {label:'Delete', style:'btn-outline', fn: async ()=>{
-      try{
-        const { error } = await sb.from('feedback').delete().eq('id',id);
-        if (error) throw error;
-        toast('Review deleted.','nf');
-        adminLoadReviews();
-      }catch(e){ toast(e.message||'Could not delete review.','er'); }
-    }}
-  ]);
-}
+function adminDeleteReview(id){}
 window.adminDeleteReview = adminDeleteReview;
 
-async function adminLoadReviews(){
-  const rl = $('admin-reviews-list');
-  if (!rl) return;
-  rl.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  try {
-    const { data, error } = await sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(50);
-    if (error) throw error;
-    if (!data?.length){ rl.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-star"></i><p>No reviews yet</p></div>'; return; }
-    const stars = n => '★'.repeat(Math.max(0,Math.min(5,n))) + '☆'.repeat(Math.max(0,5-n));
-    rl.innerHTML = data.map(r=>{
-      const user = _allUsers.find(u=>u.id===r.user_id);
-      const name = user?.full_name || 'Anonymous';
-      const init = name.split(' ').map(w=>w[0]?.toUpperCase()||'').join('').substring(0,2)||'A';
-      // Pre-compute phone/WA to avoid IIFE in template
-      const uPhone = user?.whatsapp_number || '';
-      const uRaw   = uPhone.replace(/[^0-9]/g,'');
-      const uWaNum = uRaw.startsWith('0') ? '254'+uRaw.slice(1) : uRaw.startsWith('254') ? uRaw : '254'+uRaw;
-      const uTel   = uPhone.replace(/[^0-9+]/g,'');
-      const uMsg   = encodeURIComponent('Hi! Thanks for your review on NovaDeskOnline 😊');
-      const contactBtns = uPhone
-        ? `<div style="display:flex;gap:6px;margin-top:8px">
-            <a href="tel:${uTel}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.25);border-radius:8px;color:#5aaeff;text-decoration:none;font-size:.64rem;font-weight:600"><i class="fas fa-phone"></i> Call</a>
-            <a href="https://wa.me/${uWaNum}?text=${uMsg}" target="_blank" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);border-radius:8px;color:#25D366;text-decoration:none;font-size:.64rem;font-weight:600"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-           </div>`
-        : '';
-      return `<div style="background:var(--bg3);border:1px solid ${r.visible===false?'rgba(224,80,80,.3)':'var(--bd)'};border-radius:var(--r);padding:13px;${r.visible===false?'opacity:.6':''}">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-          <div style="width:34px;height:34px;border-radius:50%;background:var(--gold-a8);border:1px solid var(--gold-a25);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--gold);flex-shrink:0">${user?.avatar_url ? `<img src="${esc(user.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : init}</div>
-          <div style="flex:1">
-            <div style="font-size:.76rem;font-weight:600;color:var(--t1)">${esc(name)}${r.visible===false?' <span style="font-size:.54rem;color:var(--red);font-weight:400">(hidden)</span>':''}</div>
-            <div style="font-size:.58rem;color:var(--t4)">${fmtRel(r.created_at)}</div>
-          </div>
-          <div style="font-size:.9rem;color:#ffc81e;letter-spacing:1px">${stars(r.rating)}</div>
-        </div>
-        ${r.comment ? `<div style="font-size:.72rem;color:var(--t2);line-height:1.6;font-style:italic;padding:8px 10px;background:var(--bg4);border-radius:8px">"${esc(r.comment)}"</div>` : '<div style="font-size:.66rem;color:var(--t4)">No comment left</div>'}
-        ${contactBtns}
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button onclick="adminToggleReviewVisibility('${esc(r.id)}',${r.visible===false})" style="flex:1;padding:7px;background:var(--bg4);border:1px solid var(--bd);border-radius:8px;color:var(--t2);font-size:.64rem;font-weight:600;cursor:pointer"><i class="fas fa-eye${r.visible===false?'':'-slash'}"></i> ${r.visible===false?'Show':'Hide'}</button>
-          <button onclick="adminDeleteReview('${esc(r.id)}')" style="flex:1;padding:7px;background:rgba(224,80,80,.08);border:1px solid rgba(224,80,80,.25);border-radius:8px;color:var(--red);font-size:.64rem;font-weight:600;cursor:pointer"><i class="fas fa-trash"></i> Delete</button>
-        </div>
-      </div>`;
-    }).join('');
-  } catch(e){
-    const isTableMissing = e.message?.includes('schema cache')||e.message?.includes('does not exist');
-    rl.innerHTML = isTableMissing
-      ? schemaErrHtml('feedback')
-      : '<div style="color:var(--red);padding:16px;font-size:.76rem">Failed: '+esc(e.message)+'</div>';
-  }
-}
+async function adminLoadReviews(){}
 window.adminLoadReviews = adminLoadReviews;
 
-async function adminLoadMessages(){
-  const ml = $('admin-messages-list');
-  if (!ml) return;
-  ml.innerHTML = '<div style="text-align:center;padding:20px"><span class="spin"></span></div>';
-  try {
-    const { data, error } = await sb.from('contact_messages').select('*').order('created_at',{ascending:false}).limit(50);
-    if (error) throw error;
-    if (!data?.length) { ml.innerHTML='<div class="empty-state" style="padding:30px"><i class="fas fa-envelope-open"></i><p>No messages yet</p></div>'; return; }
-    ml.innerHTML = data.map(m=>`
-      <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-          <div style="font-size:.78rem;font-weight:600;color:var(--t1)">${esc(m.name||'Anonymous')}</div>
-          <div style="font-size:.58rem;color:var(--t4)">${fmtRel(m.created_at)}</div>
-        </div>
-        ${m.email?`<div style="font-size:.62rem;color:var(--t3);margin-bottom:3px"><i class="fas fa-envelope" style="width:12px"></i> ${esc(m.email)}</div>`:''}
-        ${m.phone?`<div style="font-size:.62rem;color:var(--t3);margin-bottom:3px"><i class="fas fa-phone" style="width:12px"></i> ${esc(m.phone)}</div>`:''}
-        ${!m.email && !m.phone?`<div style="font-size:.6rem;color:var(--t4);font-style:italic;margin-bottom:3px">No contact info provided</div>`:''}
-        ${m.subject?`<div style="font-size:.68rem;font-weight:500;color:var(--t2);margin:6px 0 3px">${esc(m.subject)}</div>`:''}
-        <div style="font-size:.72rem;color:var(--t2);line-height:1.6;background:var(--bg4);border-radius:6px;padding:8px;margin-top:6px">${esc(m.message||'')}</div>
-        ${(m.email||m.phone)?`<div style="display:flex;gap:6px;margin-top:10px">
-          ${m.phone?`<a href="tel:${esc(m.phone)}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(77,158,255,.1);border:1px solid rgba(77,158,255,.3);border-radius:8px;color:#5aaeff;font-size:.64rem;font-weight:600;text-decoration:none"><i class="fas fa-phone"></i> Call</a>`:''}
-          ${m.phone?`<a href="https://wa.me/${esc(m.phone.replace(/[^0-9]/g,''))}" target="_blank" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(50,180,100,.1);border:1px solid rgba(50,180,100,.3);border-radius:8px;color:var(--green);font-size:.64rem;font-weight:600;text-decoration:none"><i class="fab fa-whatsapp"></i> WhatsApp</a>`:''}
-          ${m.email?`<a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: '+(m.subject||'Your message to NovaDeskOnline'))}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:var(--gold-a8);border:1px solid var(--gold-a25);border-radius:8px;color:var(--gold);font-size:.64rem;font-weight:600;text-decoration:none"><i class="fas fa-envelope"></i> Email</a>`:''}
-        </div>`:''}
-      </div>`).join('');
-  } catch(e){
-    const isMissing=e.message?.includes('schema cache')||e.message?.includes('does not exist')||e.message?.includes('relation');
-    ml.innerHTML = isMissing ? schemaErrHtml('contact_messages') : '<div style="text-align:center;padding:20px;color:var(--red);font-size:.76rem">Failed: '+esc(e.message)+'</div>';
-  }
-}
+async function adminLoadMessages(){}
 window.adminLoadMessages = adminLoadMessages;
 
 /* ── ADVERTISEMENTS SYSTEM ─────────────────────────────────────── */
 let _adsCache = [];
 
-async function adminLoadAds(){
-  const pEl=$('admin-ads-pending'), aEl=$('admin-ads-active'), rEl=$('admin-ads-rejected');
-  [pEl,aEl,rEl].forEach(el=>{ if(el) el.innerHTML='<div style="text-align:center;padding:14px"><span class="spin"></span></div>'; });
-  try{
-    // Fetch ads and profiles separately and join client-side — avoids depending on
-    // PostgREST recognizing the agent_id -> profiles relationship, which can lag
-    // behind right after creating the table (shows as a confusing schema-cache error).
-    const{data,error}=await sb.from('advertisements').select('*').order('created_at',{ascending:false});
-    if(error) throw error;
-    const agentIds = [...new Set((data||[]).map(a=>a.agent_id).filter(Boolean))];
-    let profilesById = {};
-    if (agentIds.length) {
-      const { data: profs } = await sb.from('profiles').select('id,full_name,whatsapp_number,nd_user_id').in('id', agentIds);
-      (profs||[]).forEach(p => profilesById[p.id] = p);
-    }
-    (data||[]).forEach(a => { a.profiles = profilesById[a.agent_id] || null; });
-    _adsCache = data || [];
-    renderAdsLists();
-  }catch(e){
-    const isTableMissing = e.message?.includes('does not exist') || (e.message?.includes('schema cache') && e.message?.includes('table'));
-    const msg = isTableMissing
-      ? schemaErrHtml('advertisements')
-      : '<div style="color:var(--red);font-size:.72rem;padding:10px">'+esc(e.message)+' <div style="margin-top:6px;color:var(--t4)">If this mentions "relationship" or "schema cache", run <code>NOTIFY pgrst, \'reload schema\';</code> in your Supabase SQL Editor to force it to refresh.</div></div>';
-    [pEl,aEl,rEl].forEach(el=>{ if(el) el.innerHTML=msg; });
-  }
-}
+async function adminLoadAds(){}
 window.adminLoadAds = adminLoadAds;
 
 // Renders the 3 ad sections straight from the in-memory cache — instant,
@@ -7924,76 +6138,13 @@ function renderAdsLists(){
 }
 window.renderAdsLists = renderAdsLists;
 
-function adminContactAdOwner(name, contact, title, email){
-  const rawPhone = (contact||'').replace(/[^0-9]/g,'');
-  const waNum = rawPhone.startsWith('0') ? '254'+rawPhone.slice(1) : rawPhone.startsWith('254') ? rawPhone : '254'+rawPhone;
-  const hasPhone = !!rawPhone && !contact.includes('@');
-  const emailAddr = email || (contact && contact.includes('@') ? contact : '');
-  const btns = [];
-  if (hasPhone) {
-    btns.push({label:'📞 Call '+name, style:'btn-outline', fn:()=>{ window.location.href='tel:'+contact; }});
-    btns.push({label:'💬 WhatsApp '+name, style:'btn-gold', fn:()=>{
-      window.open('https://wa.me/'+waNum+'?text='+encodeURIComponent('Hello '+name+'! Regarding your ad "'+title+'" on NovaDeskOnline:'), '_blank');
-    }});
-  }
-  if (emailAddr) {
-    btns.push({label:'✉️ Email '+name, style: hasPhone ? 'btn-outline' : 'btn-gold', fn:()=>{
-      window.open('mailto:'+emailAddr+'?subject='+encodeURIComponent('Re: your ad "'+title+'"'), '_blank');
-    }});
-  }
-  btns.push({label:'Close', fn:null, style:'btn-ghost'});
-  popup('Contact '+name, 'Reach out about their ad "'+title+'":', 'nf', btns);
-}
+function adminContactAdOwner(name, contact, title, email){}
 window.adminContactAdOwner = adminContactAdOwner;
 
-async function adminSetAdStatus(id, status){
-  // Optimistic update — reflect the change instantly, no waiting on the network
-  const ad = _adsCache.find(a=>a.id===id);
-  const prevStatus = ad?.status;
-  if (ad) { ad.status = status; renderAdsLists(); }
-  toast('Ad status: '+status+' ✅','ok');
-  try{
-    const { error } = await sb.from('advertisements').update({status,reviewed_at:new Date().toISOString(),reviewed_by:_user?.id||null}).eq('id',id);
-    if (error) throw error;
-    if(status==='active'){
-      const{data:adRow}=await sb.from('advertisements').select('agent_id,title,submitter_name,submitter_contact').eq('id',id).single();
-      if(adRow?.agent_id) await sb.from('notifications').insert({user_id:adRow.agent_id,type:'ad_approved',category:'promo',title:'🎉 Ad Approved!',body:'Your ad "'+adRow.title+'" is now live on NovaDeskOnline.',read:false,created_at:new Date().toISOString()}).catch(()=>{});
-      // Best-effort email — requires an Edge Function (send-ad-email) to actually deliver
-      sb.functions?.invoke('send-ad-email', { body: { type:'approved', adId:id, name:adRow?.submitter_name, contact:adRow?.submitter_contact, title:adRow?.title } }).catch(()=>{});
-    }
-  }catch(e){
-    // Revert on failure so the UI never lies about what's actually saved
-    if (ad && prevStatus) { ad.status = prevStatus; renderAdsLists(); }
-    toast('Could not save: '+e.message,'er');
-  }
-}
+async function adminSetAdStatus(id, status){}
 window.adminSetAdStatus = adminSetAdStatus;
 
-async function adminEditAd(id){
-  try{
-    const { data: a, error } = await sb.from('advertisements').select('*').eq('id',id).single();
-    if (error||!a) throw error||new Error('Ad not found');
-    const overlay=document.createElement('div');
-    overlay.className='nd-overlay';
-    overlay.style.cssText='position:fixed;inset:0;z-index:9900;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)';
-    overlay.innerHTML=`
-      <div style="background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--bd);width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;padding:20px 16px 40px">
-        <div style="width:36px;height:4px;background:var(--bd2);border-radius:4px;margin:0 auto 16px"></div>
-        <div style="font-family:var(--fd);font-size:1.05rem;color:var(--t1);margin-bottom:16px"><i class="fas fa-pen" style="color:var(--gold);margin-right:8px"></i>Edit Ad</div>
-        <div class="fg"><label class="flbl">Title</label><input class="fi" id="eaad-title" type="text" value="${esc(a.title||'')}"></div>
-        <div class="fg"><label class="flbl">Body</label><textarea class="fi" id="eaad-body" rows="3">${esc(a.body||'')}</textarea></div>
-        <div class="fg"><label class="flbl">Image URL</label><input class="fi" id="eaad-image" type="url" value="${esc(a.image_url||'')}"></div>
-        <div class="fg"><label class="flbl">Link URL</label><input class="fi" id="eaad-link" type="url" value="${esc(a.link_url||'')}"></div>
-        <div class="fg"><label class="flbl">Button Text</label><input class="fi" id="eaad-cta" type="text" value="${esc(a.cta_label||'')}"></div>
-        <div class="fg"><label class="flbl">Runs Until</label><input class="fi" id="eaad-until" type="date" value="${a.runs_until?new Date(a.runs_until).toISOString().slice(0,10):''}"></div>
-        <div id="eaad-err" class="ferr" style="margin-bottom:10px"></div>
-        <button class="btn btn-gold btn-full" id="eaad-save-btn" onclick="submitEditAd('${esc(id)}')"><i class="fas fa-check"></i> Save Changes</button>
-        <button onclick="this.closest('.nd-overlay').remove()" style="width:100%;margin-top:8px;padding:12px;background:var(--bg4);border:1px solid var(--bd);border-radius:12px;color:var(--t2);font-size:.76rem;cursor:pointer">Cancel</button>
-      </div>`;
-    document.body.appendChild(overlay);
-    overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-  }catch(e){ toast(e.message||'Could not load ad.','er'); }
-}
+async function adminEditAd(id){}
 window.adminEditAd = adminEditAd;
 
 async function submitEditAd(id){
@@ -8022,25 +6173,7 @@ async function submitEditAd(id){
 }
 window.submitEditAd = submitEditAd;
 
-async function adminDeleteAd(id){
-  popup('Delete Ad?','This will permanently remove the advertisement.','er',[
-    {label:'Cancel',fn:null,style:'btn-ghost'},
-    {label:'Delete',style:'btn-outline',fn:async()=>{
-      // Optimistic: remove instantly, restore if the delete actually fails
-      const idx = _adsCache.findIndex(a=>a.id===id);
-      const removed = idx>-1 ? _adsCache.splice(idx,1)[0] : null;
-      renderAdsLists();
-      toast('Ad deleted','nf');
-      try{
-        const { error } = await sb.from('advertisements').delete().eq('id',id);
-        if (error) throw error;
-      }catch(e){
-        if (removed) { _adsCache.splice(idx,0,removed); renderAdsLists(); }
-        toast('Could not delete: '+e.message,'er');
-      }
-    }}
-  ]);
-}
+async function adminDeleteAd(id){}
 window.adminDeleteAd = adminDeleteAd;
 
 /* Load ads on home page */
@@ -8319,49 +6452,7 @@ function subscribeMaintenanceMode(){
     .subscribe();
 }
 
-async function saveAdminSettings(){
-  try { await _requireAdmin(); } catch(e){ toast(e.message,'er'); return; }
-  const ann  = $('adm-announcement')?.value||'';
-  const hrs  = $('adm-biz-hrs')?.value||'';
-  const wa   = $('adm-wa-num')?.value||'';
-  const newSecret = $('adm-secret-new')?.value||'';
-  const linkFb = $('adm-link-fb')?.value||'';
-  const linkIg = $('adm-link-ig')?.value||'';
-  const linkTt = $('adm-link-tt')?.value||'';
-  const linkX  = $('adm-link-x')?.value||'';
-  const linkEmail = $('adm-link-email')?.value||'';
-  const linkMaps  = $('adm-link-maps')?.value||'';
-  const linkScifi = $('adm-link-scifi')?.value||'';
-  const maintMsg = $('adm-maint-msg')?.value||'';
-  try {
-    const upserts = [
-      {key:'announcement', value:ann},
-      {key:'business_hrs', value:hrs},
-      {key:'wa_number',    value:wa},
-      {key:'link_facebook', value:linkFb},
-      {key:'link_instagram', value:linkIg},
-      {key:'link_tiktok', value:linkTt},
-      {key:'link_x', value:linkX},
-      {key:'link_email', value:linkEmail},
-      {key:'link_maps', value:linkMaps},
-      {key:'link_scifi', value:linkScifi},
-      {key:'maintenance_message', value:maintMsg}
-    ];
-    for (const row of upserts) {
-      await sb.from('app_settings').upsert({...row, updated_at:new Date().toISOString()});
-    }
-    // Update WA number live
-    if (wa) WA_NUM = wa;
-    // Update admin secret in-memory if changed
-    if (newSecret && newSecret.length>=4) {
-      // Note: ADMIN_SECRET is a const; store to localStorage as override
-      localStorage.setItem('nd-admin-secret', newSecret);
-      if($('adm-secret-new')) $('adm-secret-new').value='';
-    }
-    toast('Settings saved! ✅','ok');
-    await loadAppSettings();
-  } catch(e){ toast(e.message||'Save failed.','er'); }
-}
+async function saveAdminSettings(){}
 window.saveAdminSettings = saveAdminSettings;
 
 /* ── OFFLINE ───────────────────────────────────────────────────── */
@@ -11405,10 +9496,7 @@ async function biometricSignIn(){
 window.registerBiometric=registerBiometric; window.biometricSignIn=biometricSignIn;
 
 /* ── FEATURE 47: ADMIN AUDIT LOG ─────────────────────────────── */
-async function logAdminAction(action,details=''){
-  if(!_user||!sb) return;
-  try{ await sb.from('admin_audit_log').insert({admin_id:_user.id,action,details:String(details).substring(0,500),created_at:new Date().toISOString()}); }catch(e){}
-}
+async function logAdminAction(action,details=''){}
 window.logAdminAction=logAdminAction;
 
 /* ── FEATURE 36: OFFLINE QUEUE ────────────────────────────────── */
@@ -11698,16 +9786,7 @@ function showOrderDetail(r, isAdmin){
 }
 window.showOrderDetail = showOrderDetail;
 
-async function adminUpdateReqStatus(id, status){
-  try {
-    await sb.from('service_requests').update({status,updated_at:new Date().toISOString()}).eq('id',id);
-    const req = _allReqs?.find?.(r=>r.id===id);
-    if(req){ req.status=status; sendStatusNotification(req,status).catch(()=>{}); }
-    toast('Status: '+status.replace('_',' '),'ok');
-    if(typeof adminLoadReqs==='function') adminLoadReqs();
-    else if(typeof renderAdminReqs==='function') renderAdminReqs();
-  }catch(e){ toast(e.message,'er'); }
-}
+async function adminUpdateReqStatus(id, status){}
 window.adminUpdateReqStatus = adminUpdateReqStatus;
 
 function sendOrderWhatsApp(id){
@@ -11922,63 +10001,5 @@ document.addEventListener('DOMContentLoaded', ()=>{
 });
 </script>
 
-<!-- ══ SERVICE EDITOR (body-level, not inside admin panel) ════════ -->
-<div id="admin-svc-editor" style="position:fixed;inset:0;z-index:9950;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s">
-  <div style="flex:1;background:rgba(0,0,0,.65)" id="svc-ed-backdrop" onclick="adminCloseSvcEditor()"></div>
-  <div id="svc-ed-sheet" style="background:var(--bg2);border-radius:20px 20px 0 0;border-top:1px solid var(--bd);padding:20px 16px 40px;max-height:90dvh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,0,.67,0)">
-    <div style="width:36px;height:4px;background:var(--bd2);border-radius:4px;margin:0 auto 16px"></div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <div style="font-size:.82rem;font-weight:700;color:var(--t1)" id="svc-editor-title">Edit Service</div>
-      <button onclick="adminCloseSvcEditor()" style="width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--bd);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem"><i class="fas fa-times"></i></button>
-    </div>
-    <input type="hidden" id="svc-ed-id">
-    <div class="fg"><label class="flbl">Service Name *</label><input class="fi" id="svc-ed-name" type="text" placeholder="e.g. Print Documents" maxlength="60"></div>
-    <div class="fg"><label class="flbl">Description</label><textarea class="fi" id="svc-ed-desc" rows="2" placeholder="Short description of the service" maxlength="200"></textarea></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div class="fg"><label class="flbl">Price Label</label><input class="fi" id="svc-ed-price" type="text" placeholder="From KES 50" maxlength="30"></div>
-      <div class="fg"><label class="flbl">Category</label>
-        <select class="fi" id="svc-ed-cat">
-          <option value="print">Print</option><option value="docs">Documents</option>
-          <option value="photos">Photos</option><option value="academic">Academic</option>
-          <option value="govt">Government</option><option value="digital">Digital</option>
-          <option value="design">Design</option><option value="general">General</option>
-        </select>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div class="fg"><label class="flbl">Icon (Font Awesome)</label><input class="fi" id="svc-ed-icon" type="text" placeholder="fa-print" maxlength="40"></div>
-      <div class="fg"><label class="flbl">Sort Order</label><input class="fi" id="svc-ed-sort" type="number" placeholder="1" min="1" max="999"></div>
-    </div>
-    <div class="fg"><label class="flbl">Price (numeric, for revenue estimates)</label><input class="fi" id="svc-ed-price-num" type="number" placeholder="0" min="0"></div>
-    <div style="display:flex;align-items:center;gap:10px;padding:10px 0 14px">
-      <input type="checkbox" id="svc-ed-active" style="width:16px;height:16px;accent-color:var(--gold)">
-      <label for="svc-ed-active" style="font-size:.74rem;color:var(--t2);cursor:pointer">Active — visible to users</label>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button id="svc-ed-del" class="btn btn-outline btn-sm" style="color:var(--red);border-color:rgba(224,80,80,.4)" onclick="adminDeleteService()"><i class="fas fa-trash"></i></button>
-      <button class="btn btn-gold btn-full btn-sm" onclick="adminSaveService()"><i class="fas fa-check"></i> Save Service</button>
-    </div>
-  </div>
-</div>
 
-</body>
-</html><style id='redesign'>html:root,html[data-theme=light]{--bg:#f5f8ff;--bg2:#e8efff;--bg3:#ffffff;--bg4:#e8efff;--bg5:#dbe5fb;--t1:#060d20;--t2:#1a2d60;--t3:#4a6090;--t4:#4a6090;--bd:#dbe5fb;--bd2:#0066ff;--inp:#ffffff;--gold:#0066ff;--gold-l:#338aff;--gold-d:#0044cc;--warm:#338aff;--warm-l:#338aff;--warm-d:#0044cc;--blue:#0066ff;--teal:#338aff;--gold-a8:rgba(0,102,255,.08);--gold-a15:rgba(0,102,255,.15);--gold-a25:rgba(0,102,255,.25);--gold-a45:rgba(0,102,255,.45);--warm-a8:rgba(0,102,255,.08);--warm-a25:rgba(0,102,255,.25);--shg:0 4px 18px rgba(0,102,255,.28);--sh:0 3px 14px rgba(0,20,80,.09);}html[data-theme=dark]{--bg:#0a0f1e;--bg2:#0f1628;--bg3:#152035;--bg4:#0f1628;--bg5:#213354;--t1:#e8f2ff;--t2:#b8cce8;--t3:#7898bc;--t4:#7898bc;--bd:#213354;--bd2:#5aaeff;--inp:#152035;--gold:#5aaeff;--gold-l:#80c4ff;--gold-d:#0066ff;--warm:#80c4ff;--warm-l:#80c4ff;--warm-d:#0066ff;--blue:#5aaeff;--teal:#80c4ff;--gold-a8:rgba(90,174,255,.08);--gold-a15:rgba(90,174,255,.15);--gold-a25:rgba(90,174,255,.25);--gold-a45:rgba(90,174,255,.45);--warm-a8:rgba(90,174,255,.08);--warm-a25:rgba(90,174,255,.25);--shg:0 4px 18px rgba(90,174,255,.28);--sh:0 3px 14px rgba(0,20,80,.09);}
-:root{--fd:'Playfair Display',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--r:12px;--rl:18px;--rxl:26px}
-#ni-techservices,[onclick*="techservices"],#scr-techservices{display:none!important}
-.btn{border-radius:999px}
-.hero2{border-radius:var(--rxl);overflow:hidden;margin:12px}
-.hero2-overlay{background:linear-gradient(90deg,rgba(6,13,32,.95),rgba(6,13,32,.35))!important}
-#botnav{border-radius:24px 24px 0 0;box-shadow:0 -4px 20px rgba(0,20,80,.12)}
-#botnav #ni-services i{background:#0052d9;color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 12px rgba(0,20,80,.35)}
-img,video{max-width:100%}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(min-width:700px){.hero2{margin:20px auto;max-width:1100px}#botnav{max-width:620px;margin-inline:auto;left:0;right:0;border-radius:24px;bottom:12px}}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<script>
-/* Admin lives on its own hostname */
-addEventListener('load',function(){var a=/^(admin\.|novadesk-admin)/.test(location.hostname)||(/-git-/.test(location.hostname)&&location.hash==='#admin');
-if(a){document.title='NovaDesk Admin';setTimeout(function(){window.openAdmin&&openAdmin()},1200)}
-else{var st=document.createElement('style');st.textContent='[onclick*="openAdmin"],[onclick*="maybeOpenAdmin"]{display:none!important}';document.head.appendChild(st);window.openAdmin=function(){}}});
-</script>
 

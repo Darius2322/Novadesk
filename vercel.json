@@ -42,7 +42,21 @@
   "rewrites": [
     {
       "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "destination": "/"
+    }
+  ],
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "novadesk-admin.vercel.app"
+        }
+      ],
+      "destination": "/admin",
+      "permanent": false
     }
   ]
 }
