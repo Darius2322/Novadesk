@@ -14,7 +14,7 @@
 // whenever the network is unavailable, so the installed PWA always
 // opens to something instead of a browser error.
 
-const CACHE_VERSION = 'novadesk-v1';
+const CACHE_VERSION = 'novadesk-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
