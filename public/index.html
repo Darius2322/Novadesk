@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
@@ -1616,18 +1616,7 @@ body.admin-open .acct-tabs{ pointer-events:none; }
   <!-- TOP BAR -->
   <header id="topbar">
     <div class="brand">
-      <div class="brand-logo" style="width:28px;height:28px;flex-shrink:0">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <rect x="6" y="12" width="50" height="32" rx="5" fill="#0d1830" stroke="#4d9eff" stroke-width="2"/>
-          <rect x="12" y="18" width="36" height="20" rx="2" fill="#0a1224"/>
-          <line x1="16" y1="23" x2="42" y2="23" stroke="#4d9eff" stroke-width="1.4" opacity=".7"/>
-          <line x1="16" y1="28" x2="48" y2="28" stroke="#4d9eff" stroke-width="1.4" opacity=".5"/>
-          <line x1="16" y1="33" x2="44" y2="33" stroke="#4d9eff" stroke-width="1.4" opacity=".5"/>
-          <circle cx="47" cy="23" r="5" fill="#0066ff"/>
-          <path d="M44.5 23 L47 25.5 L51 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="24" y="44" width="16" height="4" rx="1" fill="#4d9eff" opacity=".6"/>
-          <rect x="18" y="48" width="28" height="2" rx="1" fill="#4d9eff" opacity=".3"/>
-        </svg>
+      <div class="brand-logo" style="width:28px;height:28px;flex-shrink:0"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="NovaDesk"><rect width="64" height="64" rx="18" fill="#0052d9"/><path d="M19 46V18L45 46V28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="18" r="4" fill="#00c8ff"/></svg>
       </div>
       <div>
         <div class="brand-name">NovaDeskOnline</div>
@@ -4144,7 +4133,7 @@ function toggleTheme(){
   localStorage.setItem('nd-theme', next);
 }
 function loadTheme(){
-  const saved = localStorage.getItem('nd-theme') || 'dark';
+  const saved = localStorage.getItem('nd-theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
 }
 
@@ -11973,4 +11962,23 @@ document.addEventListener('DOMContentLoaded', ()=>{
 </div>
 
 </body>
-</html>
+</html><style id='redesign'>html:root,html[data-theme=light]{--bg:#f5f8ff;--bg2:#e8efff;--bg3:#ffffff;--bg4:#e8efff;--bg5:#dbe5fb;--t1:#060d20;--t2:#1a2d60;--t3:#4a6090;--t4:#4a6090;--bd:#dbe5fb;--bd2:#0066ff;--inp:#ffffff;--gold:#0066ff;--gold-l:#338aff;--gold-d:#0044cc;--warm:#338aff;--warm-l:#338aff;--warm-d:#0044cc;--blue:#0066ff;--teal:#338aff;--gold-a8:rgba(0,102,255,.08);--gold-a15:rgba(0,102,255,.15);--gold-a25:rgba(0,102,255,.25);--gold-a45:rgba(0,102,255,.45);--warm-a8:rgba(0,102,255,.08);--warm-a25:rgba(0,102,255,.25);--shg:0 4px 18px rgba(0,102,255,.28);--sh:0 3px 14px rgba(0,20,80,.09);}html[data-theme=dark]{--bg:#0a0f1e;--bg2:#0f1628;--bg3:#152035;--bg4:#0f1628;--bg5:#213354;--t1:#e8f2ff;--t2:#b8cce8;--t3:#7898bc;--t4:#7898bc;--bd:#213354;--bd2:#5aaeff;--inp:#152035;--gold:#5aaeff;--gold-l:#80c4ff;--gold-d:#0066ff;--warm:#80c4ff;--warm-l:#80c4ff;--warm-d:#0066ff;--blue:#5aaeff;--teal:#80c4ff;--gold-a8:rgba(90,174,255,.08);--gold-a15:rgba(90,174,255,.15);--gold-a25:rgba(90,174,255,.25);--gold-a45:rgba(90,174,255,.45);--warm-a8:rgba(90,174,255,.08);--warm-a25:rgba(90,174,255,.25);--shg:0 4px 18px rgba(90,174,255,.28);--sh:0 3px 14px rgba(0,20,80,.09);}
+:root{--fd:'Playfair Display',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--r:12px;--rl:18px;--rxl:26px}
+#ni-techservices,[onclick*="techservices"],#scr-techservices{display:none!important}
+.btn{border-radius:999px}
+.hero2{border-radius:var(--rxl);overflow:hidden;margin:12px}
+.hero2-overlay{background:linear-gradient(90deg,rgba(6,13,32,.95),rgba(6,13,32,.35))!important}
+#botnav{border-radius:24px 24px 0 0;box-shadow:0 -4px 20px rgba(0,20,80,.12)}
+#botnav #ni-services i{background:#0052d9;color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 12px rgba(0,20,80,.35)}
+img,video{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(min-width:700px){.hero2{margin:20px auto;max-width:1100px}#botnav{max-width:620px;margin-inline:auto;left:0;right:0;border-radius:24px;bottom:12px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script>
+/* Admin lives on its own hostname */
+addEventListener('load',function(){var a=/^(admin\.|novadesk-admin)/.test(location.hostname)||(/-git-/.test(location.hostname)&&location.hash==='#admin');
+if(a){document.title='NovaDesk Admin';setTimeout(function(){window.openAdmin&&openAdmin()},1200)}
+else{var st=document.createElement('style');st.textContent='[onclick*="openAdmin"],[onclick*="maybeOpenAdmin"]{display:none!important}';document.head.appendChild(st);window.openAdmin=function(){}}});
+</script>
+
